@@ -68,6 +68,10 @@ public final class GuideActivity extends BaseActivity {
         page.addView(options);
         if (!apple) page.addView(Ui.button(this, getString(R.string.pick_account), false, v -> startActivity(new Intent(this, AccountPickerActivity.class))));
         page.addView(Ui.button(this, getString(apple ? R.string.open_icloud : R.string.open_find_hub), true, v -> Browsers.open(this, Settings.openUrl(this, service))));
-        page.addView(Ui.button(this, getString(R.string.done), false, v -> finish()));
+        page.addView(Ui.button(this, getString(R.string.done), false, v -> {
+            Browsers.open(this, Settings.openUrl(this, service));
+            if (isTaskRoot()) startActivity(new Intent(this, MainActivity.class));
+            finish();
+        }));
     }
 }

@@ -6,8 +6,8 @@ android {
         applicationId 'io.github.basecore.findhubcompanion'
         minSdk 26
         targetSdk 34
-        versionCode 8
-        versionName '2026.12.29'
+        versionCode 9
+        versionName '2026.12.29.2'
     }
     signingConfigs {
         release {
