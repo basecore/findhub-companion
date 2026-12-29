@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 public final class AccountPickerActivity extends BaseActivity {
@@ -57,10 +58,13 @@ public final class AccountPickerActivity extends BaseActivity {
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
         input.setHint(R.string.email_hint);
         input.setText(Settings.googleEmail(this));
+        FrameLayout box = new FrameLayout(this);
         int pad = Ui.dp(this, 24);
+        box.setPadding(pad, Ui.dp(this, 8), pad, 0);
+        box.addView(input);
         new AlertDialog.Builder(this)
             .setTitle(R.string.pick_email)
-            .setView(input, pad, Ui.dp(this, 8), pad, 0)
+            .setView(box)
             .setPositiveButton(android.R.string.ok, (dialog, which) -> {
                 String email = input.getText().toString().trim();
                 if (email.contains("@") && !email.contains(" ") && email.length() < 120) {
