@@ -42,6 +42,7 @@
     <string name="no_browser">Kein Browser verfügbar.</string>
     <string name="back">Zurück</string>
     <string name="done">Fertig</string>
+    <string name="close_app">App schließen</string>
     <string name="skip_open">Überspringen und Find Hub öffnen</string>
     <string name="chooser_title">Was möchtest du einrichten?</string>
     <string name="chooser_sub">Wähle das Netzwerk, das dein Gerät oder Tracker nutzt. Du kannst es später ändern.</string>

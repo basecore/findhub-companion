@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 public final class MainActivity extends BaseActivity {
+    static final String EXTRA_OPEN_AFTER_SETUP = "io.github.basecore.findhubcompanion.OPEN_AFTER_SETUP";
     private static final String IODE_INFO = "https://blog.iode.tech/find-my-device-find-your-phone-keep-your-privacy/";
     private static final String PROJECT = "https://github.com/basecore/findhub-companion";
     private static final String MAIL = "mailto:basecore@gmx.de";
@@ -21,10 +22,23 @@ public final class MainActivity extends BaseActivity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        if (state == null) {
+        if (state == null && !openAfterSetup(getIntent())) {
             if (Settings.guideAtStart(this)) startActivity(new Intent(this, ChooserActivity.class));
             else if (Settings.autoOpen(this)) Browsers.open(this, Settings.url(this));
         }
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        openAfterSetup(intent);
+    }
+
+    private boolean openAfterSetup(Intent intent) {
+        String service = intent.getStringExtra(EXTRA_OPEN_AFTER_SETUP);
+        if (!Settings.GOOGLE.equals(service) && !Settings.APPLE.equals(service)) return false;
+        intent.removeExtra(EXTRA_OPEN_AFTER_SETUP);
+        Browsers.open(this, Settings.openUrl(this, service));
+        return true;
     }
 
     @Override protected void onResume() {
@@ -110,6 +124,8 @@ public final class MainActivity extends BaseActivity {
         about.addView(Ui.divider(this));
         about.addView(Ui.row(this, getString(R.string.about_author), getString(R.string.about_author_value), v -> writeMail()));
         page.addView(about);
+
+        page.addView(Ui.button(this, getString(R.string.close_app), false, v -> finishAndRemoveTask()));
 
         TextView footer = Ui.text(this, getString(R.string.footer) + "\n" + getString(R.string.about_ai), 12, Ui.TEXT_SOFT, false);
         footer.setPadding(Ui.dp(this, 4), Ui.dp(this, 20), Ui.dp(this, 4), 0);

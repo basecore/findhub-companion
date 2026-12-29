@@ -42,6 +42,7 @@
     <string name="no_browser">No browser available.</string>
     <string name="back">Back</string>
     <string name="done">Done</string>
+    <string name="close_app">Close app</string>
     <string name="skip_open">Skip and open Find Hub</string>
     <string name="chooser_title">What do you want to set up?</string>
     <string name="chooser_sub">Choose the network your device or tracker uses. You can change this later.</string>
