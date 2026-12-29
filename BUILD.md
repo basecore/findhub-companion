@@ -1,11 +1,13 @@
-# Find Hub Companion 0.1.0
+# Build
 
-Inoffizielle Android-Begleit-App. Die Karte und Geräteaktionen wie Ton abspielen stammen aus der offiziellen Find-Hub-Webseite und hängen von deren Unterstützung für das jeweilige Gerät ab. Anmeldung und Sitzung bleiben im Browser. Die APK speichert keine Google-Zugangsdaten, fragt keine Standorte im Hintergrund ab und koppelt keine Tracker.
+## Deutsch
 
-Die optionale 30-Minuten-Sucherinnerung funktioniert ohne Home Assistant und ohne Firebase. Ein erneutes Planen ersetzt die vorherige Erinnerung. Android kann die Ausführung verzögern; nach einem Neustart wird die Erinnerung nicht wiederhergestellt.
+Version 0.2.0. Auf GitHub unter Actions → Android APK den erfolgreichen Lauf wählen und das Artefakt `findhub-companion-debug` laden. Das ZIP enthält die Debug-APK und eine SHA-256-Prüfsumme. Die APK ist debug-signiert; unabhängig gebaute Artefakte können unterschiedliche Schlüssel verwenden und sich dann nicht übereinander installieren lassen.
 
-## Test-APK
+Lokal: JDK 17, Gradle 8.9, Android SDK 35 mit Build Tools 34.0.0. Befehl: `gradle :app:assembleDebug`.
 
-Auf GitHub unter Actions → Android APK den erfolgreichen Lauf wählen und das Artefakt `findhub-companion-debug` laden. Das ZIP enthält die Debug-APK und eine SHA-256-Prüfsumme. Die Test-APK ist debug-signiert; unabhängig gebaute Artefakte können unterschiedliche Schlüssel verwenden und sich dann nicht direkt übereinander installieren.
+## English
 
-Lokal: JDK 17, Gradle 8.9 und Android SDK 35 mit Build Tools 34.0.0. Build: `gradle :app:assembleDebug`.
+Version 0.2.0. On GitHub open Actions → Android APK, pick a successful run and download the `findhub-companion-debug` artifact. The ZIP contains the debug APK and a SHA-256 checksum. The APK is debug-signed; independently built artifacts may use different keys and then cannot be installed over each other.
+
+Local build: JDK 17, Gradle 8.9, Android SDK 35 with build tools 34.0.0. Command: `gradle :app:assembleDebug`.

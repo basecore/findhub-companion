@@ -1,97 +1,102 @@
 package io.github.basecore.findhubcompanion;
 
-import android.Manifest;
 import android.app.Activity;
-import android.app.AlarmManager;
-import android.app.NotificationManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.content.pm.PackageManager;
+import android.content.SharedPreferences;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.SystemClock;
-import android.widget.Button;
+import android.view.Gravity;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.browser.customtabs.CustomTabColorSchemeParams;
 import androidx.browser.customtabs.CustomTabsIntent;
 
 public final class MainActivity extends Activity {
-    private static final Uri FIND_HUB = Uri.parse("https://android.com/find");
-    private static final int REQUEST_NOTIFICATIONS = 1;
+    private static final String FIND_HUB = "https://android.com/find";
+    private static final String IODE_INFO = "https://blog.iode.tech/find-my-device-find-your-phone-keep-your-privacy/";
+    private static final String PREFS = "settings";
+    private static final String KEY_AUTO_OPEN = "auto_open";
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+
         ScrollView scroll = new ScrollView(this);
-        LinearLayout panel = new LinearLayout(this);
-        panel.setOrientation(LinearLayout.VERTICAL);
-        int p = (int) (24 * getResources().getDisplayMetrics().density);
-        panel.setPadding(p, p, p, p);
-        scroll.addView(panel);
+        scroll.setBackgroundColor(Ui.BACKGROUND);
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setPadding(Ui.dp(this, 20), Ui.dp(this, 36), Ui.dp(this, 20), Ui.dp(this, 28));
+        scroll.addView(page);
         setContentView(scroll);
 
-        TextView title = new TextView(this);
-        title.setTextSize(26);
-        title.setText("Find Hub Companion");
-        panel.addView(title);
-        TextView description = new TextView(this);
-        description.setText("Karte, Ton und weitere Geräteaktionen öffnest du auf der offiziellen Google-Seite. Die App hat keinen Zugriff auf dein Google-Passwort und prüft keine Tracker-Standorte im Hintergrund.");
-        panel.addView(description);
-        addButton(panel, "Google Find Hub öffnen", this::openFindHub);
-        addButton(panel, "In 30 Minuten erinnern", this::scheduleReminder);
-        addButton(panel, "Erinnerung beenden", this::cancelReminder);
-        if (state == null && getIntent().getBooleanExtra(ReminderReceiver.EXTRA_OPEN, false)) openFindHub();
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.ic_launcher_foreground);
+        logo.setBackground(Ui.round(this, 0xFF16243A, 32));
+        header.addView(logo, new LinearLayout.LayoutParams(Ui.dp(this, 64), Ui.dp(this, 64)));
+        LinearLayout titles = new LinearLayout(this);
+        titles.setOrientation(LinearLayout.VERTICAL);
+        titles.setPadding(Ui.dp(this, 16), 0, 0, 0);
+        titles.addView(Ui.text(this, getString(R.string.app_name), 24, Ui.TEXT, true));
+        titles.addView(Ui.text(this, getString(R.string.subtitle), 14, Ui.TEXT_SOFT, false));
+        header.addView(titles, new LinearLayout.LayoutParams(0, -2, 1f));
+        page.addView(header);
+
+        LinearLayout main = Ui.card(this);
+        main.addView(Ui.text(this, getString(R.string.main_text), 16, Ui.TEXT, false));
+        main.addView(Ui.button(this, getString(R.string.open_find_hub), true, v -> open(FIND_HUB)));
+        Switch auto = new Switch(this);
+        auto.setText(R.string.auto_open);
+        auto.setTextSize(15);
+        auto.setTextColor(Ui.TEXT);
+        auto.setChecked(prefs.getBoolean(KEY_AUTO_OPEN, true));
+        auto.setOnCheckedChangeListener((view, checked) -> prefs.edit().putBoolean(KEY_AUTO_OPEN, checked).apply());
+        auto.setPadding(0, Ui.dp(this, 18), 0, 0);
+        main.addView(auto);
+        page.addView(main);
+
+        LinearLayout privacy = Ui.card(this);
+        privacy.addView(Ui.text(this, getString(R.string.privacy_title), 18, Ui.TEXT, true));
+        privacy.addView(Ui.text(this, getString(R.string.privacy_summary), 15, Ui.TEXT_SOFT, false));
+        privacy.addView(Ui.button(this, getString(R.string.privacy_button), false, v -> startActivity(new Intent(this, PrivacyActivity.class))));
+        page.addView(privacy);
+
+        LinearLayout iode = Ui.card(this);
+        iode.addView(Ui.text(this, getString(R.string.iode_title), 18, Ui.TEXT, true));
+        iode.addView(Ui.text(this, getString(R.string.iode_text), 15, Ui.TEXT_SOFT, false));
+        iode.addView(Ui.button(this, getString(R.string.iode_button), false, v -> open(IODE_INFO)));
+        page.addView(iode);
+
+        TextView footer = Ui.text(this, getString(R.string.footer), 12, Ui.TEXT_SOFT, false);
+        footer.setPadding(0, Ui.dp(this, 18), 0, 0);
+        page.addView(footer);
+
+        if (state == null && prefs.getBoolean(KEY_AUTO_OPEN, true)) open(FIND_HUB);
     }
 
-    private void addButton(LinearLayout panel, String label, Runnable action) {
-        Button button = new Button(this);
-        button.setText(label);
-        button.setOnClickListener(v -> action.run());
-        panel.addView(button, new LinearLayout.LayoutParams(-1, -2));
-    }
-
-    private void openFindHub() {
+    private void open(String url) {
+        Uri uri = Uri.parse(url);
         try {
-            new CustomTabsIntent.Builder().setShowTitle(true).build().launchUrl(this, FIND_HUB);
+            CustomTabsIntent tab = new CustomTabsIntent.Builder()
+                .setShareState(CustomTabsIntent.SHARE_STATE_OFF)
+                .setShowTitle(true)
+                .setColorScheme(CustomTabsIntent.COLOR_SCHEME_SYSTEM)
+                .setDefaultColorSchemeParams(new CustomTabColorSchemeParams.Builder().setToolbarColor(Ui.BACKGROUND).build())
+                .build();
+            tab.launchUrl(this, uri);
         } catch (ActivityNotFoundException first) {
             try {
-                startActivity(new Intent(Intent.ACTION_VIEW, FIND_HUB).addCategory(Intent.CATEGORY_BROWSABLE));
+                startActivity(new Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE));
             } catch (ActivityNotFoundException second) {
-                show("Kein Browser verfügbar.");
+                Toast.makeText(this, R.string.no_browser, Toast.LENGTH_LONG).show();
             }
         }
     }
-
-    private void scheduleReminder() {
-        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_NOTIFICATIONS);
-            return;
-        }
-        NotificationManager notifications = getSystemService(NotificationManager.class);
-        ReminderReceiver.createChannel(this);
-        if (!notifications.areNotificationsEnabled() || notifications.getNotificationChannel(ReminderReceiver.CHANNEL).getImportance() == NotificationManager.IMPORTANCE_NONE) {
-            show("Bitte Benachrichtigungen in den Android-App-Einstellungen erlauben.");
-            return;
-        }
-        getSystemService(AlarmManager.class).setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP,
-            SystemClock.elapsedRealtime() + 30 * 60_000L, ReminderReceiver.alarm(this));
-        show("Erinnerung geplant. Android kann sie verzögern.");
-    }
-
-    private void cancelReminder() {
-        getSystemService(AlarmManager.class).cancel(ReminderReceiver.alarm(this));
-        getSystemService(NotificationManager.class).cancel(ReminderReceiver.NOTIFICATION_ID);
-        show("Erinnerung beendet.");
-    }
-
-    @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
-        super.onRequestPermissionsResult(code, permissions, results);
-        if (code != REQUEST_NOTIFICATIONS) return;
-        if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) scheduleReminder();
-        else show("Ohne Benachrichtigungsfreigabe wird keine Erinnerung geplant.");
-    }
-
-    private void show(String text) { Toast.makeText(this, text, Toast.LENGTH_LONG).show(); }
 }
