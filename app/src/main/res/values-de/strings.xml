@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Find Hub Companion</string>
-    <string name="subtitle">Google Find Hub öffnen – ohne Google-App</string>
-    <string name="main_text">Öffnet die offizielle Google-Find-Hub-Webseite in deinem Browser: Karte, Klingeln und weitere Aktionen, die Google für dein Gerät im Web anbietet.</string>
-    <string name="open_find_hub">Google Find Hub öffnen</string>
-    <string name="auto_open">Find Hub direkt beim App-Start öffnen</string>
-    <string name="privacy_title">Datenschutz</string>
-    <string name="privacy_summary">Diese App hat keine Internetberechtigung, kein Tracking, keine Werbung und kein eigenes Konto. Die Verbindung zu Google baut dein Browser auf.</string>
-    <string name="privacy_button">Was wird verarbeitet?</string>
-    <string name="iode_title">iodéOS „Mein Gerät finden“</string>
-    <string name="iode_text">iodéOS 7.9 Beta und neuer bieten für iodéOS Premium ein eigenes, Ende-zu-Ende-verschlüsseltes „Find My Device“ ohne Google. Es ist ein separater Dienst. Diese App kann ihn weder starten noch steuern.</string>
-    <string name="iode_button">Mehr zu iodé Find My Device</string>
+    <string name="main_text">Karte, Klingeln und mehr auf der offiziellen Find-Hub-Seite von Google, geöffnet im Browser deiner Wahl.</string>
+    <string name="open_find_hub">Find Hub öffnen</string>
+    <string name="browser_label">Browser</string>
+    <string name="browser_default">Systemstandard</string>
+    <string name="browser_dialog">Browser wählen</string>
+    <string name="auto_open">Beim Start öffnen</string>
+    <string name="privacy_row">Datenschutz und Daten</string>
+    <string name="privacy_row_hint">Was gespeichert und verarbeitet wird</string>
+    <string name="iode_row">iodéOS Find My Device</string>
+    <string name="iode_row_hint">Infos zum eigenen Dienst von iodé</string>
     <string name="footer">Inoffiziell. Nicht mit Google oder iodé verbunden und nicht von ihnen empfohlen.</string>
     <string name="no_browser">Kein Browser verfügbar.</string>
     <string name="back">Zurück</string>
     <string name="privacy_screen_title">Was getrackt und verarbeitet wird</string>
     <string name="p1_title">In dieser App</string>
-    <string name="p1_body">Auf deinem Gerät wird nur eine Einstellung gespeichert: ob Find Hub beim App-Start geöffnet wird. Die App hat keine Internetberechtigung, keinen eigenen Server, keine Analyse, keine Werbung und keine Absturzberichte. Datensicherungen der App sind abgeschaltet.</string>
+    <string name="p1_body">Auf deinem Gerät werden nur zwei Einstellungen gespeichert: ob Find Hub beim App-Start geöffnet wird und welchen Browser du gewählt hast. Für die Auswahl liest die App lokal die Namen installierter Browser; diese Liste verlässt das Gerät nie. Die App hat keine Internetberechtigung, keinen eigenen Server, keine Analyse, keine Werbung und keine Absturzberichte. Datensicherungen der App sind abgeschaltet.</string>
     <string name="p2_title">Wird von dieser App nie gelesen</string>
     <string name="p2_body">Dein Google-Passwort, Anmeldetokens, Cookies, Gerätestandorte, Tracker-Positionen, Kontakte und dein eigener Standort. Die App fragt auch keine Berechtigung für Standort, Kontakte oder Benachrichtigungen an.</string>
     <string name="p3_title">Verarbeitet von Browser und Google</string>
@@ -27,4 +27,5 @@
     <string name="p5_body">Die Teilen-Funktion des Browser-Tabs ist abgeschaltet. Die App gibt keine Daten an andere Apps weiter.</string>
     <string name="p6_title">Berechtigungen</string>
     <string name="p6_body">Keine angefordert. Die Internetberechtigung ist ausdrücklich aus der App entfernt.</string>
+    <string name="iode_info">iodéOS 7.9 Beta und neuer bieten für iodéOS Premium ein eigenes, Ende-zu-Ende-verschlüsseltes Find My Device. Es ist ein separater Dienst, den diese App weder starten noch steuern kann.</string>
 </resources>

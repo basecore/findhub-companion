@@ -3,6 +3,7 @@ package io.github.basecore.findhubcompanion;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -15,6 +16,7 @@ final class Ui {
     static final int PRIMARY_SOFT = 0xFFD3E3FD;
     static final int TEXT = 0xFF1F1F1F;
     static final int TEXT_SOFT = 0xFF444746;
+    static final int DIVIDER = 0xFFE3E8EF;
 
     private Ui() {}
 
@@ -39,15 +41,46 @@ final class Ui {
         return view;
     }
 
-    static LinearLayout card(Context c) {
-        LinearLayout card = new LinearLayout(c);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(c, 20), dp(c, 20), dp(c, 20), dp(c, 20));
-        card.setBackground(round(c, CARD, 24));
+    private static LinearLayout box(Context c, int padding) {
+        LinearLayout box = new LinearLayout(c);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(c, padding), dp(c, padding), dp(c, padding), dp(c, padding));
+        box.setBackground(round(c, CARD, 24));
+        box.setClipToOutline(true);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-        params.topMargin = dp(c, 12);
-        card.setLayoutParams(params);
-        return card;
+        params.topMargin = dp(c, 14);
+        box.setLayoutParams(params);
+        return box;
+    }
+
+    static LinearLayout card(Context c) {
+        return box(c, 20);
+    }
+
+    static LinearLayout group(Context c) {
+        return box(c, 0);
+    }
+
+    static LinearLayout row(Context c, CharSequence title, CharSequence subtitle, View.OnClickListener click) {
+        LinearLayout row = new LinearLayout(c);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setPadding(dp(c, 20), dp(c, 16), dp(c, 20), dp(c, 16));
+        row.addView(text(c, title, 16, TEXT, false));
+        if (subtitle != null) row.addView(text(c, subtitle, 13, TEXT_SOFT, false));
+        TypedValue value = new TypedValue();
+        c.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, value, true);
+        row.setForeground(c.getDrawable(value.resourceId));
+        row.setOnClickListener(click);
+        return row;
+    }
+
+    static View divider(Context c) {
+        View line = new View(c);
+        line.setBackgroundColor(DIVIDER);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(c, 1));
+        params.leftMargin = dp(c, 20);
+        line.setLayoutParams(params);
+        return line;
     }
 
     static Button button(Context c, CharSequence label, boolean primary, View.OnClickListener click) {
@@ -60,7 +93,7 @@ final class Ui {
         button.setMinHeight(dp(c, 56));
         button.setOnClickListener(click);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-        params.topMargin = dp(c, 14);
+        params.topMargin = dp(c, 16);
         button.setLayoutParams(params);
         return button;
     }
