@@ -4,9 +4,13 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CompoundButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.Switch;
 import android.widget.TextView;
 
 final class Ui {
@@ -17,6 +21,7 @@ final class Ui {
     static final int TEXT = 0xFF1F1F1F;
     static final int TEXT_SOFT = 0xFF444746;
     static final int DIVIDER = 0xFFE3E8EF;
+    static final int NAVY = 0xFF16243A;
 
     private Ui() {}
 
@@ -61,17 +66,42 @@ final class Ui {
         return box(c, 0);
     }
 
+    static void ripple(View view) {
+        TypedValue value = new TypedValue();
+        view.getContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground, value, true);
+        view.setForeground(view.getContext().getDrawable(value.resourceId));
+    }
+
     static LinearLayout row(Context c, CharSequence title, CharSequence subtitle, View.OnClickListener click) {
         LinearLayout row = new LinearLayout(c);
         row.setOrientation(LinearLayout.VERTICAL);
         row.setPadding(dp(c, 20), dp(c, 16), dp(c, 20), dp(c, 16));
         row.addView(text(c, title, 16, TEXT, false));
         if (subtitle != null) row.addView(text(c, subtitle, 13, TEXT_SOFT, false));
-        TypedValue value = new TypedValue();
-        c.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, value, true);
-        row.setForeground(c.getDrawable(value.resourceId));
+        ripple(row);
         row.setOnClickListener(click);
         return row;
+    }
+
+    static LinearLayout switchRow(Context c, CharSequence label, boolean checked, CompoundButton.OnCheckedChangeListener listener) {
+        LinearLayout line = new LinearLayout(c);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        line.setPadding(dp(c, 20), dp(c, 14), dp(c, 20), dp(c, 14));
+        line.addView(text(c, label, 16, TEXT, false), new LinearLayout.LayoutParams(0, -2, 1f));
+        Switch toggle = new Switch(c);
+        toggle.setChecked(checked);
+        toggle.setOnCheckedChangeListener(listener);
+        line.addView(toggle);
+        return line;
+    }
+
+    static ImageView icon(Context c, int resource, int background, int sizeDp, int paddingDp) {
+        ImageView view = new ImageView(c);
+        view.setImageResource(resource);
+        view.setBackground(round(c, background, sizeDp / 2));
+        view.setPadding(dp(c, paddingDp), dp(c, paddingDp), dp(c, paddingDp), dp(c, paddingDp));
+        view.setLayoutParams(new LinearLayout.LayoutParams(dp(c, sizeDp), dp(c, sizeDp)));
+        return view;
     }
 
     static View divider(Context c) {

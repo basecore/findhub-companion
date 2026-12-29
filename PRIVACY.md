@@ -2,15 +2,15 @@
 
 ## Deutsch
 
-**Version 0.2.0.** Die APK hat keine Internetberechtigung (im Manifest ausdrücklich entfernt) und fordert keine Berechtigungen an. Sie enthält keine Werbung, Analyse, Telemetrie, Absturzberichte oder Google-Bibliotheken und hat keinen eigenen Server. Datensicherungen sind abgeschaltet, unverschlüsselter Datenverkehr ist abgeschaltet.
+**Version 0.4.0.** Die APK hat keine Internetberechtigung (im Manifest ausdrücklich entfernt) und fordert keine Berechtigungen an. Sie enthält keine Werbung, Analyse, Telemetrie, Absturzberichte oder Google-Bibliotheken und hat keinen eigenen Server. Datensicherungen und unverschlüsselter Datenverkehr sind abgeschaltet.
 
-**Auf dem Gerät gespeichert:** nur die Einstellung „Find Hub beim Start öffnen“.
+**Auf dem Gerät gespeichert:** Netzwerk (Google oder Apple), gewählter Browser sowie die Schalter „Beim Start öffnen“ und „Anleitung beim Start zeigen“. Für die Browserauswahl liest die App lokal die Namen installierter Browser; die Liste verlässt das Gerät nie. Anleitung und Bilder sind Teil der App.
 
-**Von der App nie gelesen:** Google-Passwort, Anmeldetokens, Cookies, Gerätestandorte, Tracker-Positionen, Kontakte, eigener Standort.
+**Von der App nie gelesen:** Google- oder Apple-Passwort, Anmeldetokens, Cookies, Gerätestandorte, Tracker-Positionen, Kontakte, eigener Standort.
 
-**Von Browser und Google verarbeitet:** Beim Öffnen von Find Hub verbindet sich dein Browser mit Google. Dabei werden unter anderem IP-Adresse, Kontositzung und die Daten des gesuchten Geräts verarbeitet. Der Browser-Tab kann eine bereits angemeldete Sitzung verwenden; seine lokalen Daten richten sich nach deinen Browsereinstellungen. Die App macht die Nutzung nicht anonym. Siehe [Google-Datenschutzerklärung](https://policies.google.com/privacy).
+**Von Browser und Anbieter verarbeitet:** Beim Öffnen von Find Hub oder iCloud verbindet sich dein Browser mit Google oder Apple. Dabei werden unter anderem IP-Adresse, Kontositzung und die Daten des gesuchten Geräts verarbeitet. Der Browser-Tab kann eine bereits angemeldete Sitzung verwenden; seine lokalen Daten richten sich nach deinen Browsereinstellungen. Die App macht die Nutzung nicht anonym. Siehe [Google-Datenschutzerklärung](https://policies.google.com/privacy) und [Apple-Datenschutz](https://www.apple.com/legal/privacy/).
 
-**Verschlüsselung:** Die App öffnet nur https-Adressen; die Verschlüsselung der Verbindung übernimmt dein Browser. Ob Google einen bestimmten Standort Ende-zu-Ende schützt, bestimmt Google und hängt vom Gerätetyp ab.
+**Verschlüsselung:** Die App öffnet nur https-Adressen; die Verschlüsselung der Verbindung übernimmt dein Browser. Ob Google oder Apple einen Standort Ende-zu-Ende schützt, bestimmt der Anbieter und hängt vom Gerätetyp ab.
 
 **Weitergabe:** Die Teilen-Funktion des Browser-Tabs ist abgeschaltet. Die App gibt keine Daten an andere Apps weiter.
 
@@ -18,15 +18,15 @@
 
 ## English
 
-**Version 0.2.0.** The APK has no Internet permission (explicitly removed in the manifest) and requests no permissions. It contains no advertising, analytics, telemetry, crash reporting or Google libraries and has no own server. Backups and cleartext traffic are disabled.
+**Version 0.4.0.** The APK has no Internet permission (explicitly removed in the manifest) and requests no permissions. It contains no advertising, analytics, telemetry, crash reporting or Google libraries and has no own server. Backups and cleartext traffic are disabled.
 
-**Stored on the device:** only the setting "open Find Hub at start".
+**Stored on the device:** network (Google or Apple), chosen browser and the switches "open at start" and "show setup guide at start". To offer the browser choice, the app reads the names of installed browsers locally; the list never leaves the device. The guide and its images are part of the app.
 
-**Never read by the app:** Google password, login tokens, cookies, device locations, tracker positions, contacts, your own location.
+**Never read by the app:** Google or Apple password, login tokens, cookies, device locations, tracker positions, contacts, your own location.
 
-**Processed by browser and Google:** When Find Hub opens, your browser connects to Google. Among other things, your IP address, account session and data about the device you look up are processed. The browser tab may reuse an existing session; its local data follows your browser settings. The app does not make your use anonymous. See [Google's Privacy Policy](https://policies.google.com/privacy).
+**Processed by browser and provider:** When Find Hub or iCloud opens, your browser connects to Google or Apple. Among other things, your IP address, account session and data about the device you look up are processed. The browser tab may reuse an existing session; its local data follows your browser settings. The app does not make your use anonymous. See [Google's Privacy Policy](https://policies.google.com/privacy) and [Apple's Privacy Policy](https://www.apple.com/legal/privacy/).
 
-**Encryption:** The app opens https addresses only; your browser encrypts the connection. Whether Google protects a specific location end to end is decided by Google and depends on the device type.
+**Encryption:** The app opens https addresses only; your browser encrypts the connection. Whether Google or Apple protects a location end to end is decided by the provider and depends on the device type.
 
 **Sharing:** The browser tab share function is switched off. The app passes no data to other apps.
 

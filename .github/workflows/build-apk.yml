@@ -32,10 +32,10 @@ jobs:
       - name: Verify signature and checksum
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/findhub-companion-v0.2.0-debug.apk
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/findhub-companion-v0.2.0-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist/findhub-companion-debug.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/findhub-companion-debug.apk
           cd dist
-          sha256sum findhub-companion-v0.2.0-debug.apk > SHA256SUMS.txt
+          sha256sum findhub-companion-debug.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: findhub-companion-debug
