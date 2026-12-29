@@ -1,17 +1,22 @@
 package io.github.basecore.findhubcompanion;
 
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 public final class MainActivity extends BaseActivity {
     private static final String IODE_INFO = "https://blog.iode.tech/find-my-device-find-your-phone-keep-your-privacy/";
+    private static final String PROJECT = "https://github.com/basecore/findhub-companion";
+    private static final String MAIL = "mailto:basecore@gmx.de";
     private static final String[] LANGUAGES = {"auto", "de", "en", "fr"};
 
     @Override public void onCreate(Bundle state) {
@@ -32,6 +37,23 @@ public final class MainActivity extends BaseActivity {
         if ("en".equals(code)) return "English";
         if ("fr".equals(code)) return "Français";
         return getString(R.string.lang_auto);
+    }
+
+    private String versionText() {
+        try {
+            PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return getString(R.string.about_version_value, info.versionName, info.versionCode);
+        } catch (Exception e) {
+            return "?";
+        }
+    }
+
+    private void writeMail() {
+        try {
+            startActivity(new Intent(Intent.ACTION_SENDTO, Uri.parse(MAIL)));
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.no_mail_app, Toast.LENGTH_LONG).show();
+        }
     }
 
     private ScrollView buildPage() {
@@ -68,9 +90,9 @@ public final class MainActivity extends BaseActivity {
         settings.addView(Ui.divider(this));
         settings.addView(Ui.row(this, getString(R.string.language_label), languageName(Settings.language(this)), v -> chooseLanguage()));
         settings.addView(Ui.divider(this));
-        settings.addView(Ui.switchRow(this, getString(R.string.auto_open), Settings.autoOpen(this), (view, checked) -> Settings.setAutoOpen(this, checked)));
+        settings.addView(Rows.switchHint(this, getString(R.string.guide_at_start), getString(R.string.guide_at_start_hint), Settings.guideAtStart(this), (view, checked) -> Settings.setGuideAtStart(this, checked)));
         settings.addView(Ui.divider(this));
-        settings.addView(Ui.switchRow(this, getString(R.string.guide_at_start), Settings.guideAtStart(this), (view, checked) -> Settings.setGuideAtStart(this, checked)));
+        settings.addView(Rows.switchHint(this, getString(apple ? R.string.auto_open_apple : R.string.auto_open_google), getString(R.string.auto_open_hint), Settings.autoOpen(this), (view, checked) -> Settings.setAutoOpen(this, checked)));
         page.addView(settings);
 
         LinearLayout info = Ui.group(this);
@@ -81,7 +103,15 @@ public final class MainActivity extends BaseActivity {
         info.addView(Ui.row(this, getString(R.string.iode_row), getString(R.string.iode_row_hint), v -> Browsers.open(this, IODE_INFO)));
         page.addView(info);
 
-        TextView footer = Ui.text(this, getString(R.string.footer), 12, Ui.TEXT_SOFT, false);
+        LinearLayout about = Ui.group(this);
+        about.addView(Ui.row(this, getString(R.string.about_version), versionText(), null));
+        about.addView(Ui.divider(this));
+        about.addView(Ui.row(this, getString(R.string.about_github), getString(R.string.about_github_hint), v -> Browsers.open(this, PROJECT)));
+        about.addView(Ui.divider(this));
+        about.addView(Ui.row(this, getString(R.string.about_author), getString(R.string.about_author_value), v -> writeMail()));
+        page.addView(about);
+
+        TextView footer = Ui.text(this, getString(R.string.footer) + "\n" + getString(R.string.about_ai), 12, Ui.TEXT_SOFT, false);
         footer.setPadding(Ui.dp(this, 4), Ui.dp(this, 20), Ui.dp(this, 4), 0);
         page.addView(footer);
         return scroll;

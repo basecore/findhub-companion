@@ -1,0 +1,32 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='360' height='720' viewBox='0 0 360 720' font-family='Roboto,Arial,sans-serif'>
+<rect width='360' height='720' rx='40' fill='#1F1F1F'/>
+<rect x='8' y='8' width='344' height='704' rx='33' fill='#F0F4F9'/>
+<circle cx='56' cy='72' r='24' fill='#16243A'/>
+<circle cx='56' cy='72' r='13' fill='none' stroke='#4DCFFF' stroke-width='5' stroke-dasharray='30 52'/>
+<circle cx='56' cy='72' r='4' fill='#FFC85C'/>
+<text x='92' y='80' font-size='20' font-weight='700' fill='#1F1F1F'>Find Hub Companion</text>
+<rect x='24' y='108' width='312' height='128' rx='24' fill='#FFFFFF'/>
+<text x='42' y='138' font-size='13' fill='#1F1F1F'>Map, ring and more on Google's official</text>
+<text x='42' y='156' font-size='13' fill='#1F1F1F'>Find Hub page, in the browser you choose.</text>
+<rect x='42' y='178' width='276' height='40' rx='20' fill='#0B57D0'/>
+<text x='180' y='203' text-anchor='middle' font-size='14' fill='#FFFFFF'>Open Find Hub</text>
+<rect x='24' y='250' width='312' height='96' rx='24' fill='#D3E3FD'/>
+<text x='42' y='278' font-size='13' font-weight='700' fill='#1F1F1F'>Phone without Google services (microG)?</text>
+<text x='42' y='298' font-size='11' fill='#444746'>Find Hub cannot locate such a phone itself.</text>
+<text x='42' y='314' font-size='11' fill='#444746'>Only trackers set up elsewhere work separately.</text>
+<rect x='24' y='360' width='312' height='300' rx='24' fill='#FFFFFF'/>
+<text x='44' y='390' font-size='14' fill='#1F1F1F'>Network</text><text x='44' y='407' font-size='11' fill='#444746'>Google Find Hub</text>
+<line x1='44' y1='418' x2='336' y2='418' stroke='#E3E8EF'/>
+<text x='44' y='444' font-size='14' fill='#1F1F1F'>Google account</text><text x='44' y='461' font-size='11' fill='#444746'>name@gmail.com</text>
+<line x1='44' y1='472' x2='336' y2='472' stroke='#E3E8EF'/>
+<text x='44' y='498' font-size='14' fill='#1F1F1F'>Browser</text><text x='44' y='515' font-size='11' fill='#444746'>System default</text>
+<line x1='44' y1='526' x2='336' y2='526' stroke='#E3E8EF'/>
+<text x='44' y='552' font-size='14' fill='#1F1F1F'>Language</text><text x='44' y='569' font-size='11' fill='#444746'>Automatic (system)</text>
+<line x1='44' y1='580' x2='336' y2='580' stroke='#E3E8EF'/>
+<text x='44' y='606' font-size='14' fill='#1F1F1F'>Show setup guide at start</text>
+<rect x='282' y='590' width='42' height='24' rx='12' fill='#0B57D0'/><circle cx='312' cy='602' r='9' fill='#FFFFFF'/>
+<line x1='44' y1='628' x2='336' y2='628' stroke='#E3E8EF'/>
+<text x='44' y='650' font-size='14' fill='#1F1F1F'>Open Find Hub at app start</text>
+<rect x='282' y='634' width='42' height='24' rx='12' fill='#0B57D0'/><circle cx='312' cy='646' r='9' fill='#FFFFFF'/>
+<text x='180' y='690' text-anchor='middle' font-size='10' fill='#8A8F98'>Illustration of the app</text>
+</svg>

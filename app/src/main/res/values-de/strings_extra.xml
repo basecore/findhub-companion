@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auto_open_google">Find Hub beim App-Start öffnen</string>
+    <string name="auto_open_apple">iCloud beim App-Start öffnen</string>
+    <string name="auto_open_hint">Die App springt direkt auf die Webseite in deinem Browser. Das geschieht nur, wenn die Anleitung oben ausgeschaltet ist.</string>
+    <string name="guide_at_start_hint">Bei jedem Öffnen der App erscheint zuerst die Netzwerkauswahl mit der Schritt-für-Schritt-Anleitung.</string>
+    <string name="about_version">Version</string>
+    <string name="about_version_value">%1$s (Build %2$d)</string>
+    <string name="about_github">Projekt auf GitHub</string>
+    <string name="about_github_hint">github.com/basecore/findhub-companion</string>
+    <string name="about_author">Entwickler und Kontakt</string>
+    <string name="about_author_value">Sebastian Rößer · basecore@gmx.de (antippen, um eine E-Mail zu schreiben)</string>
+    <string name="about_ai">Entwickelt von Sebastian Rößer mit KI-Unterstützung.</string>
+    <string name="no_mail_app">Keine E-Mail-App verfügbar.</string>
+</resources>

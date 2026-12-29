@@ -1,93 +1,201 @@
-# Find Hub Companion
+<p align="center">
+  <img src="docs/banner.svg" alt="Find Hub Companion" width="100%">
+</p>
 
-## Deutsch
+<p align="center">
+  <a href="https://github.com/basecore/findhub-companion/actions/workflows/build-apk.yml"><img src="https://github.com/basecore/findhub-companion/actions/workflows/build-apk.yml/badge.svg" alt="Build"></a>
+  <img src="https://img.shields.io/badge/Version-2026.12.29-0B57D0" alt="Version 2026.12.29">
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+">
+  <img src="https://img.shields.io/badge/Internet%20permission-none-2E7D32" alt="No Internet permission">
+  <img src="https://img.shields.io/badge/Tracking-none-2E7D32" alt="No tracking">
+  <img src="https://img.shields.io/badge/Languages-DE%20%7C%20EN%20%7C%20FR-0B57D0" alt="Languages DE EN FR">
+  <img src="https://img.shields.io/github/last-commit/basecore/findhub-companion" alt="Last commit">
+</p>
 
-Inoffizielle Android-App, die Googles Find Hub oder Apples iCloud „Geräte suchen“ direkt im Browser öffnet und beim Einrichten von Trackern anleitet. Gedacht für Handys, auf denen die native Find-Hub-App nicht gut funktioniert, etwa mit microG oder ohne Google Play-Dienste. Kein Google- oder Apple-Produkt und kein eigenes Ortungsnetzwerk.
+<p align="center">
+  <img src="https://img.shields.io/badge/Google-Find%20Hub-4285F4?logo=google&logoColor=white" alt="Google Find Hub">
+  <img src="https://img.shields.io/badge/Apple-Find%20My-000000?logo=apple&logoColor=white" alt="Apple Find My">
+  <img src="https://img.shields.io/badge/Tracker-Chipolo%20LOOP-F5A623" alt="Chipolo LOOP">
+  <img src="https://img.shields.io/badge/microG-friendly-6A1B9A" alt="microG friendly">
+</p>
+
+<p align="center">
+  <a href="#de"><img src="https://img.shields.io/badge/Deutsch-springen-0B57D0?style=for-the-badge" alt="Deutsch"></a>
+  <a href="#en"><img src="https://img.shields.io/badge/English-jump-0B57D0?style=for-the-badge" alt="English"></a>
+  <a href="#fr"><img src="https://img.shields.io/badge/Fran%C3%A7ais-acc%C3%A9der-0B57D0?style=for-the-badge" alt="Français"></a>
+</p>
+
+<p align="center">
+  <img src="docs/screen-start.svg" alt="Start" width="230">
+  <img src="docs/screen-guide.svg" alt="Guide" width="230">
+  <img src="docs/screen-main.svg" alt="Main" width="230">
+</p>
+<p align="center"><sub>Illustrationen der App-Oberflächen / illustrations of the app screens / illustrations de l’interface</sub></p>
+
+---
+
+<a id="de"></a>
+## 🇩🇪 Deutsch
+
+**Find Hub Companion** ist eine inoffizielle, datensparsame Android-App. Sie öffnet Googles Find Hub oder Apples iCloud „Geräte suchen“ im Browser deiner Wahl und führt dich bebildert durch die Einrichtung von Android-Geräten und Trackern wie dem Chipolo LOOP. Gedacht für Handys, auf denen die native Find-Hub-App nicht gut funktioniert, etwa mit microG. Sie ist kein Google- oder Apple-Produkt und kein eigenes Ortungsnetzwerk.
 
 ### Funktionen
 
-- Start-Assistent: Beim ersten Start wählst du „Google Find Hub“ oder „Apple Wo ist?“. Bei Google wählst du danach dein Google-Konto, dann folgt eine bebilderte Anleitung: Handy, Konto, Tracker koppeln, Chipolo-App (optional), Offline-Ortung, prüfen, hier nutzen. Apple: Apple-Gerät, Tracker hinzufügen, Extras, iCloud, ein Netzwerk zur Zeit. Die Anleitung lässt sich beim Start abschalten und jederzeit über „Einrichtungsanleitung“ öffnen.
-- Google-Konto per E-Mail-Adresse: Du wählst ein Konto von diesem Handy (Android-Auswahl, ohne Berechtigung), gibst die Adresse ein oder wählst eine Nummer. Mit E-Mail öffnet die App `google.com/android/find/?authuser=<E-Mail>`, mit Nummer `google.com/android/find/u/N/`. Der Parameter `authuser` ist von Google nicht offiziell dokumentiert, funktioniert aber bei vielen Google-Diensten; das Konto muss im Browser angemeldet sein, sonst zeigt Google das Standardkonto. Ob er bei Find Hub zuverlässig greift, ist nicht bestätigt; sonst nutze die Nummer. Zusätzlich speichert „Dieses Konto merken“ im Menü des Browser-Tabs die Nummer.
-- Sprache: Automatisch (System), Deutsch, English oder Français, einstellbar in den Optionen. Die App ist vollständig in diesen drei Sprachen; andere Systemsprachen fallen auf Englisch zurück.
-- Öffnet das gewählte Netzwerk beim Start im Browser-Tab (abschaltbar): Google Find Hub oder `icloud.com/find`.
-- Browserauswahl: Systemstandard oder ein installierter Browser.
-- Modernes, helles Interface.
-- Datenschutzseite, die zeigt, was gespeichert, nie gelesen und von Browser und Anbieter verarbeitet wird.
-- Hinweis auf iodéOS „Find My Device“.
+| | Funktion |
+|---|---|
+| 🧭 | Startauswahl **Google Find Hub** oder **Apple Wo ist?** mit Schritt-für-Schritt-Anleitung |
+| 🔎 | Öffnet Find Hub oder iCloud im Browser-Tab deiner Wahl |
+| 👤 | Google-Konto fest wählen: Konto vom Handy, E-Mail-Adresse oder Nummer |
+| 📦 | Chipolo-App als optionaler Anleitungsschritt mit Zusatzfunktionen |
+| 🌍 | Deutsch, English und Français, einstellbar |
+| 🔒 | Keine Internetberechtigung, keine Analyse, keine Werbung, keine Berechtigungen |
 
-### Handy ohne Google-Dienste (nur microG)
+### Die Start-Optionen erklärt
 
-Ein solches Handy kann von Find Hub selbst nicht zuverlässig geortet werden; es erscheint meist als „Gerät nicht erreichbar“. Nur Tracker, die auf einem anderen Handy mit Google-Diensten eingerichtet wurden, funktionieren separat. Diese App kann daran nichts ändern. Um das Handy selbst zu finden, eignen sich die FMD-App (F-Droid) oder iodéOS Find My Device.
+- **Anleitung beim Start zeigen:** Bei jedem Start der App erscheint zuerst die Auswahl „Google“ oder „Apple“ mit der Anleitung.
+- **Find Hub bzw. iCloud beim App-Start öffnen:** Die App springt direkt auf die Webseite im Browser. Das passiert nur, wenn die Anleitung beim Start ausgeschaltet ist.
+- Sind beide an, hat die Anleitung Vorrang. Sind beide aus, siehst du die Startseite der App mit dem Button zum Öffnen.
 
-### Symbole und Logos
+### Google-Konto
 
-Die App zeigt das Symbol der Google-Find-Hub-App, wenn diese auf dem Handy installiert ist. Sonst verwendet sie eigene neutrale Symbole. Offizielle Logos von Google oder Apple sind nicht im Repository enthalten. Wer sie selbst und im Rahmen der jeweiligen Markenrichtlinien einsetzen möchte, legt `logo_google.png` und/oder `logo_apple.png` in `app/src/main/res/drawable-nodpi/`; die App verwendet sie dann automatisch.
+Die App kann nicht auslesen, welche Konten dein Browser angemeldet hat. Du wählst das Konto deshalb einmal: aus den Konten auf dem Handy (Android-Auswahl, ohne Berechtigung), per E-Mail-Adresse oder per Nummer. Mit E-Mail öffnet die App `google.com/android/find/?authuser=<E-Mail>`, mit Nummer `google.com/android/find/u/N/`. Der Parameter `authuser` ist bei Google nicht offiziell dokumentiert; ob er bei Find Hub zuverlässig greift, ist nicht bestätigt. Das Konto muss im Browser angemeldet sein. Zusätzlich speichert „Dieses Konto merken“ im Menü des Browser-Tabs die Nummer.
 
-### Wichtige Grenzen
+### Grenzen
 
-- Google: Tracker wie der Chipolo LOOP werden einmal mit einem Android-Handy mit Google-Diensten eingerichtet. Danach rufst du den Standort im Browser ab. Neue Standorte entstehen nur, wenn andere teilnehmende Android-Handys den Tracker erkennen.
-- Apple: Die Einrichtung braucht einmal ein Apple-Gerät mit deiner Apple-ID. `icloud.com/find` listet laut Apple Geräte wie iPhone, iPad, Mac, Apple Watch, AirPods und Beats; Tracker siehst du in der Wo-ist-App auf einem Apple-Gerät.
-- Ein Chipolo LOOP arbeitet mit Apple oder Google, nicht mit beiden.
-- Die App koppelt keine Tracker und ruft keine Standorte im Hintergrund ab. Sie kann die im Browser angemeldeten Konten nicht auslesen; deshalb gibst du die Adresse selbst an.
+- **Handy nur mit microG:** Ein solches Handy kann von Find Hub selbst nicht zuverlässig geortet werden und erscheint meist als „Gerät nicht erreichbar“. Tracker, die auf einem anderen Handy mit Google-Diensten eingerichtet wurden, funktionieren separat. Für das Handy selbst eignen sich die FMD-App (F-Droid) oder iodéOS Find My Device.
+- **Google-Tracker:** Einmal mit einem Android-Handy mit Google-Diensten einrichten. Neue Standorte entstehen nur, wenn andere teilnehmende Android-Handys den Tracker erkennen.
+- **Apple:** Die Einrichtung braucht einmal ein Apple-Gerät. `icloud.com/find` listet laut Apple Geräte wie iPhone, iPad, Mac, Apple Watch und AirPods; Tracker siehst du in der Wo-ist-App.
+- Ein Chipolo LOOP arbeitet mit Apple **oder** Google, nicht mit beiden.
+- Die App koppelt keine Tracker und ruft keine Standorte im Hintergrund ab.
 
 ### Datenschutz
 
-- Keine Internetberechtigung, keine Werbung, keine Analyse, kein eigener Server, keine Absturzberichte.
-- Gespeichert werden nur Netzwerk, Google-Konto (E-Mail oder Nummer), Browser, Sprache und die Schalter für Start und Anleitung. Datensicherungen sind abgeschaltet.
-- Die App liest weder Passwörter, Anmeldetokens, Cookies, Standorte noch Tracker-Positionen und benötigt keine Berechtigungen. Nur wenn du „Dieses Konto merken“ tippst, liest sie einmalig die Seitenadresse und behält nur die Kontonummer.
-- Nur https-Adressen; die Verschlüsselung übernimmt dein Browser. Die Teilen-Funktion des Tabs ist aus.
-- Grenze: Google, Apple und dein Browser verarbeiten beim Aufruf unter anderem IP-Adresse, Kontositzung und Gerätedaten; eine eingestellte E-Mail-Adresse geht als Teil der Webadresse an Google. Details: [PRIVACY.md](PRIVACY.md).
+Keine Internetberechtigung, kein eigener Server, keine Werbung, keine Analyse, keine Absturzberichte, Datensicherungen aus. Gespeichert werden nur Netzwerk, Google-Konto (E-Mail oder Nummer), Browser, Sprache und die Schalter. Passwörter, Anmeldetokens, Cookies und Standorte liest die App nie. Eine eingestellte E-Mail-Adresse geht als Teil der Webadresse an Google. Die Links zu GitHub und zur E-Mail öffnen erst, wenn du sie antippst. Details: [PRIVACY.md](PRIVACY.md).
 
-### iodéOS Find My Device
+### Symbole und Logos
 
-iodé bietet ab iodéOS 7.9 Beta für Premium-Abonnenten ein eigenes Find My Device an. Laut iodé wird der Standort auf dem Handy Ende-zu-Ende verschlüsselt. Es ist ein separater Dienst: Diese App verlinkt nur den [iodé-Beitrag](https://blog.iode.tech/find-my-device-find-your-phone-keep-your-privacy/).
+Die App zeigt das Symbol der Google-Find-Hub-App, wenn sie installiert ist, sonst eigene neutrale Symbole. Offizielle Logos von Google oder Apple liegen nicht im Repository. Wer sie im Rahmen der Markenrichtlinien selbst nutzen will, legt `logo_google.png` und/oder `logo_apple.png` in `app/src/main/res/drawable-nodpi/`.
 
 ### Installation und Bau
 
-Android 8.0 oder neuer, Internet und ein Browser. Test-APK über GitHub Actions: [BUILD.md](BUILD.md). Die Test-APK ist debug-signiert; für eine öffentliche Version sind ein fester Release-Schlüssel, eine Lizenz und Tests auf Geräten mit und ohne Google Play-Dienste vorgesehen.
+Android 8.0 oder neuer. Die Test-APK entsteht per GitHub Actions ([BUILD.md](BUILD.md)) und ist debug-signiert. Für eine öffentliche Version fehlen noch ein fester Release-Schlüssel, eine Lizenz und Tests auf Geräten mit und ohne Google Play-Dienste.
 
-## English
+### Version und Kontakt
 
-Unofficial Android app that opens Google Find Hub or Apple iCloud Find Devices directly in your browser and guides you through setting up trackers. It is meant for phones where the native Find Hub app does not work well, for example with microG or without Google Play services. Not a Google or Apple product and not an independent tracking network.
+Die Version trägt das Erstellungsdatum (`JJJJ.MM.TT`) plus Build-Nummer, aktuell **2026.12.29**. Entwickelt von **Sebastian Rößer** mit KI-Unterstützung. Kontakt: [basecore@gmx.de](mailto:basecore@gmx.de). Projekt: [github.com/basecore/findhub-companion](https://github.com/basecore/findhub-companion).
+
+Inoffizielle App, nicht mit Google, Apple oder iodé verbunden und nicht von ihnen autorisiert.
+
+<p align="right"><a href="#">↑ nach oben</a></p>
+
+---
+
+<a id="en"></a>
+## 🇬🇧 English
+
+**Find Hub Companion** is an unofficial, privacy-first Android app. It opens Google Find Hub or Apple iCloud Find Devices in the browser of your choice and guides you with illustrated steps through setting up Android devices and trackers such as the Chipolo LOOP. It is meant for phones where the native Find Hub app does not work well, for example with microG. It is not a Google or Apple product and not a tracking network of its own.
 
 ### Features
 
-- Setup assistant: at first start you choose Google Find Hub or Apple Find My. For Google you then choose your Google account, followed by an illustrated guide: phone, account, pairing the tracker, Chipolo app (optional), offline finding, checking, using it here. Apple: Apple device, adding the tracker, extras, iCloud, one network at a time. You can turn the guide off at start and open it any time via Setup guide.
-- Google account by email address: choose an account from this phone (Android picker, no permission), enter the address, or pick a number. With an email the app opens `google.com/android/find/?authuser=<email>`, with a number `google.com/android/find/u/N/`. Google does not officially document the `authuser` parameter, but it works on many Google services; the account must be signed in to your browser, otherwise Google shows the default account. That it works reliably on Find Hub is not confirmed; if not, use the number. In addition, "Remember this account" in the browser tab menu saves the number.
-- Language: Automatic (system), Deutsch, English or Français, selectable in the options. The app is fully translated into these three languages; other system languages fall back to English.
-- Opens the chosen network at start in a browser tab (can be turned off): Google Find Hub or `icloud.com/find`.
-- Browser choice: system default or an installed browser.
-- Modern, light interface.
-- Privacy screen showing what is stored, never read, and processed by the browser and the provider.
-- Pointer to iodeOS Find My Device.
+| | Feature |
+|---|---|
+| 🧭 | Start choice **Google Find Hub** or **Apple Find My** with a step-by-step guide |
+| 🔎 | Opens Find Hub or iCloud in the browser tab of your choice |
+| 👤 | Fix your Google account: account from the phone, email address or number |
+| 📦 | Chipolo app as an optional guide step with extra features |
+| 🌍 | Deutsch, English and Français, selectable |
+| 🔒 | No Internet permission, no analytics, no ads, no permissions |
 
-### Phone without Google services (microG only)
+### The start options explained
 
-Such a phone cannot be reliably located by Find Hub itself; it usually shows as "Device not reachable". Only trackers set up on another phone with Google services work separately. This app cannot change that. To find the phone itself, use the FMD app (F-Droid) or iodeOS Find My Device.
+- **Show setup guide at start:** Every time you open the app, it first shows the choice of Google or Apple with the guide.
+- **Open Find Hub / iCloud at app start:** The app jumps straight to the website in your browser. This only happens when the guide at start is switched off.
+- If both are on, the guide takes priority. If both are off, you see the app's home page with the button to open the service.
 
-### Icons and logos
+### Google account
 
-The app shows the icon of the Google Find Hub app if it is installed on the phone. Otherwise it uses its own neutral icons. Official Google or Apple logos are not part of the repository. If you want to use them yourself and within the respective brand guidelines, put `logo_google.png` and/or `logo_apple.png` into `app/src/main/res/drawable-nodpi/`; the app then uses them automatically.
+The app cannot read which accounts your browser has signed in. You therefore choose the account once: from the accounts on the phone (Android picker, no permission), by email address or by number. With an email the app opens `google.com/android/find/?authuser=<email>`, with a number `google.com/android/find/u/N/`. Google does not officially document the `authuser` parameter; that it works reliably on Find Hub is not confirmed. The account must be signed in to your browser. In addition, "Remember this account" in the browser tab menu saves the number.
 
-### Important limits
+### Limits
 
-- Google: trackers such as the Chipolo LOOP are set up once with an Android phone that has Google services. Afterwards you look up the location in the browser. New locations appear only when other participating Android phones detect the tracker.
-- Apple: setup needs an Apple device once, signed in with your Apple Account. According to Apple, `icloud.com/find` lists devices such as iPhone, iPad, Mac, Apple Watch, AirPods and Beats; trackers appear in the Find My app on an Apple device.
-- A Chipolo LOOP works with Apple or Google, not both.
-- The app does not pair trackers and does not fetch locations in the background. It cannot read which accounts are signed in to your browser, so you provide the address yourself.
+- **Phone with microG only:** Such a phone cannot be reliably located by Find Hub itself and usually shows as "Device not reachable". Trackers set up on another phone with Google services work separately. To find the phone itself, use the FMD app (F-Droid) or iodéOS Find My Device.
+- **Google trackers:** Set up once with an Android phone that has Google services. New locations appear only when other participating Android phones detect the tracker.
+- **Apple:** Setup needs an Apple device once. According to Apple, `icloud.com/find` lists devices such as iPhone, iPad, Mac, Apple Watch and AirPods; trackers appear in the Find My app.
+- A Chipolo LOOP works with Apple **or** Google, not both.
+- The app does not pair trackers and does not fetch locations in the background.
 
 ### Privacy
 
-- No Internet permission, no ads, no analytics, no own server, no crash reporting.
-- Only the network, Google account (email or number), browser, language and the start and guide switches are stored. Backups are disabled.
-- The app reads no passwords, login tokens, cookies, locations or tracker positions and needs no permissions. Only when you tap "Remember this account" does it read the page address once and keep just the account number.
-- https addresses only; your browser handles encryption. The tab share function is off.
-- Limit: Google, Apple and your browser process data such as IP address, account session and device data when you open the page; an email address you set is sent to Google as part of the web address. Details: [PRIVACY.md](PRIVACY.md).
+No Internet permission, no own server, no ads, no analytics, no crash reports, backups off. Only the network, Google account (email or number), browser, language and the switches are stored. The app never reads passwords, login tokens, cookies or locations. An email address you set is sent to Google as part of the web address. The GitHub and email links open only when you tap them. Details: [PRIVACY.md](PRIVACY.md).
 
-### iodeOS Find My Device
+### Icons and logos
 
-From iodeOS 7.9 beta, iode offers its own Find My Device for Premium subscribers. According to iode, the location is encrypted end to end on the phone. It is a separate service: this app only links the [iode article](https://blog.iode.tech/find-my-device-find-your-phone-keep-your-privacy/).
+The app shows the icon of the Google Find Hub app if it is installed, otherwise its own neutral icons. Official Google or Apple logos are not in the repository. If you want to use them within the brand guidelines, put `logo_google.png` and/or `logo_apple.png` into `app/src/main/res/drawable-nodpi/`.
 
 ### Install and build
 
-Android 8.0 or newer, internet access and a browser. Get the test APK from GitHub Actions: [BUILD.md](BUILD.md). The test APK is debug-signed; a public release needs a permanent release key, a license and testing on devices with and without Google Play services.
+Android 8.0 or newer. The test APK is built by GitHub Actions ([BUILD.md](BUILD.md)) and is debug-signed. A public release still needs a permanent release key, a license and testing on devices with and without Google Play services.
+
+### Version and contact
+
+The version carries the creation date (`YYYY.MM.DD`) plus a build number, currently **2026.12.29**. Developed by **Sebastian Rößer** with AI assistance. Contact: [basecore@gmx.de](mailto:basecore@gmx.de). Project: [github.com/basecore/findhub-companion](https://github.com/basecore/findhub-companion).
+
+Unofficial app, not affiliated with or authorized by Google, Apple or iodé.
+
+<p align="right"><a href="#">↑ top</a></p>
+
+---
+
+<a id="fr"></a>
+## 🇫🇷 Français
+
+**Find Hub Companion** est une application Android non officielle, respectueuse de la vie privée. Elle ouvre Google Find Hub ou Apple iCloud « Localiser » dans le navigateur de votre choix et vous guide, avec des images, dans la configuration d’appareils Android et de traceurs comme le Chipolo LOOP. Elle est pensée pour les téléphones où l’app Find Hub native fonctionne mal, par exemple avec microG. Ce n’est ni un produit Google ou Apple, ni un réseau de localisation propre.
+
+### Fonctions
+
+| | Fonction |
+|---|---|
+| 🧭 | Choix de départ **Google Find Hub** ou **Apple Localiser** avec guide étape par étape |
+| 🔎 | Ouvre Find Hub ou iCloud dans l’onglet du navigateur de votre choix |
+| 👤 | Fixer votre compte Google : compte du téléphone, adresse e-mail ou numéro |
+| 📦 | App Chipolo comme étape facultative du guide, avec fonctions supplémentaires |
+| 🌍 | Deutsch, English et Français, au choix |
+| 🔒 | Aucune autorisation Internet, aucune analyse, aucune publicité, aucune autorisation |
+
+### Les options de démarrage expliquées
+
+- **Afficher le guide au démarrage :** À chaque ouverture, l’app montre d’abord le choix Google ou Apple avec le guide.
+- **Ouvrir Find Hub / iCloud au démarrage :** L’app accède directement au site dans votre navigateur. Cela n’a lieu que si le guide au démarrage est désactivé.
+- Si les deux sont activés, le guide est prioritaire. Si les deux sont désactivés, vous voyez la page d’accueil de l’app avec le bouton d’ouverture.
+
+### Compte Google
+
+L’app ne peut pas lire quels comptes votre navigateur a connectés. Vous choisissez donc le compte une fois : parmi les comptes du téléphone (sélecteur Android, sans autorisation), par adresse e-mail ou par numéro. Avec un e-mail, l’app ouvre `google.com/android/find/?authuser=<e-mail>`, avec un numéro `google.com/android/find/u/N/`. Google ne documente pas officiellement le paramètre `authuser` ; son bon fonctionnement sur Find Hub n’est pas confirmé. Le compte doit être connecté dans votre navigateur. En complément, « Mémoriser ce compte » dans le menu de l’onglet enregistre le numéro.
+
+### Limites
+
+- **Téléphone avec microG seul :** Find Hub ne peut pas localiser un tel téléphone de façon fiable ; il apparaît généralement comme « Appareil injoignable ». Les traceurs configurés sur un autre téléphone avec les services Google fonctionnent à part. Pour retrouver le téléphone lui-même, utilisez l’app FMD (F-Droid) ou iodéOS Find My Device.
+- **Traceurs Google :** À configurer une fois avec un téléphone Android disposant des services Google. De nouveaux emplacements n’apparaissent que si d’autres téléphones Android participants détectent le traceur.
+- **Apple :** La configuration exige une fois un appareil Apple. Selon Apple, `icloud.com/find` liste des appareils comme iPhone, iPad, Mac, Apple Watch et AirPods ; les traceurs apparaissent dans l’app Localiser.
+- Un Chipolo LOOP fonctionne avec Apple **ou** Google, pas les deux.
+- L’app n’associe pas de traceurs et ne récupère pas de positions en arrière-plan.
+
+### Confidentialité
+
+Aucune autorisation Internet, aucun serveur propre, aucune publicité, aucune analyse, aucun rapport de plantage, sauvegardes désactivées. Seuls le réseau, le compte Google (e-mail ou numéro), le navigateur, la langue et les interrupteurs sont enregistrés. L’app ne lit jamais mots de passe, jetons, cookies ni positions. Une adresse e-mail réglée est transmise à Google dans l’adresse web. Les liens GitHub et e-mail ne s’ouvrent que si vous les touchez. Détails : [PRIVACY.md](PRIVACY.md).
+
+### Icônes et logos
+
+L’app affiche l’icône de l’app Google Find Hub si elle est installée, sinon ses propres icônes neutres. Les logos officiels de Google ou Apple ne sont pas dans le dépôt. Pour les utiliser dans le respect des chartes de marque, placez `logo_google.png` et/ou `logo_apple.png` dans `app/src/main/res/drawable-nodpi/`.
+
+### Installation et compilation
+
+Android 8.0 ou plus récent. L’APK de test est construit par GitHub Actions ([BUILD.md](BUILD.md)) et signé en debug. Une version publique exige encore une clé de publication permanente, une licence et des tests sur des appareils avec et sans services Google Play.
+
+### Version et contact
+
+La version porte la date de création (`AAAA.MM.JJ`) plus un numéro de build, actuellement **2026.12.29**. Développé par **Sebastian Rößer** avec l’aide d’une IA. Contact : [basecore@gmx.de](mailto:basecore@gmx.de). Projet : [github.com/basecore/findhub-companion](https://github.com/basecore/findhub-companion).
+
+Application non officielle, sans lien avec Google, Apple ou iodé et non autorisée par eux.
+
+<p align="right"><a href="#">↑ haut</a></p>

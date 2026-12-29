@@ -1,0 +1,31 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='360' height='720' viewBox='0 0 360 720' font-family='Roboto,Arial,sans-serif'>
+<rect width='360' height='720' rx='40' fill='#1F1F1F'/>
+<rect x='8' y='8' width='344' height='704' rx='33' fill='#F0F4F9'/>
+<circle cx='56' cy='72' r='24' fill='#16243A'/>
+<circle cx='56' cy='72' r='13' fill='none' stroke='#4DCFFF' stroke-width='5' stroke-dasharray='30 52'/>
+<circle cx='56' cy='72' r='4' fill='#FFC85C'/>
+<text x='92' y='80' font-size='19' font-weight='700' fill='#1F1F1F'>Set up Google Find Hub</text>
+<rect x='24' y='108' width='312' height='84' rx='24' fill='#D3E3FD'/>
+<text x='42' y='134' font-size='13' font-weight='700' fill='#1F1F1F'>Phone without Google services?</text>
+<text x='42' y='154' font-size='11' fill='#444746'>Only trackers work separately; the phone</text>
+<text x='42' y='170' font-size='11' fill='#444746'>itself cannot be located by Find Hub.</text>
+<rect x='24' y='204' width='312' height='92' rx='24' fill='#FFFFFF'/>
+<circle cx='64' cy='250' r='24' fill='#D3E3FD'/><rect x='56' y='238' width='16' height='24' rx='3' fill='none' stroke='#0B57D0' stroke-width='3'/>
+<text x='104' y='240' font-size='15' font-weight='700' fill='#1F1F1F'>1. Use a phone with Google services</text>
+<text x='104' y='260' font-size='11' fill='#444746'>Android 9+, Bluetooth, location, screen lock.</text>
+<rect x='24' y='306' width='312' height='92' rx='24' fill='#FFFFFF'/>
+<circle cx='64' cy='352' r='24' fill='#D3E3FD'/><circle cx='64' cy='346' r='6' fill='none' stroke='#0B57D0' stroke-width='3'/><path d='M52 364 q12 -14 24 0' fill='none' stroke='#0B57D0' stroke-width='3'/>
+<text x='104' y='342' font-size='15' font-weight='700' fill='#1F1F1F'>2. Sign in with your Google account</text>
+<text x='104' y='362' font-size='11' fill='#444746'>Choose it once in this app.</text>
+<rect x='24' y='408' width='312' height='92' rx='24' fill='#FFFFFF'/>
+<circle cx='64' cy='454' r='24' fill='#D3E3FD'/><circle cx='64' cy='454' r='9' fill='none' stroke='#0B57D0' stroke-width='3'/>
+<text x='104' y='444' font-size='15' font-weight='700' fill='#1F1F1F'>3. Pair the tracker</text>
+<text x='104' y='464' font-size='11' fill='#444746'>Press its button, tap Connect.</text>
+<rect x='24' y='510' width='312' height='92' rx='24' fill='#FFFFFF'/>
+<circle cx='64' cy='556' r='24' fill='#D3E3FD'/><rect x='54' y='546' width='20' height='20' rx='3' fill='none' stroke='#0B57D0' stroke-width='3'/>
+<text x='104' y='546' font-size='15' font-weight='700' fill='#1F1F1F'>4. Add the Chipolo app (optional)</text>
+<text x='104' y='566' font-size='11' fill='#444746'>Double press rings your phone, and more.</text>
+<rect x='24' y='624' width='312' height='48' rx='24' fill='#0B57D0'/>
+<text x='180' y='654' text-anchor='middle' font-size='15' fill='#FFFFFF'>Open Find Hub</text>
+<text x='180' y='696' text-anchor='middle' font-size='10' fill='#8A8F98'>Illustration of the app</text>
+</svg>
