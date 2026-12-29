@@ -12,6 +12,11 @@
     <string name="svc_apple_hint">iPhone, iPad, Mac and trackers such as Chipolo LOOP</string>
     <string name="account_label">Google account</string>
     <string name="account_value">Account %1$d in your browser</string>
+    <string name="save_account">Remember this account</string>
+    <string name="account_saved">Account %1$d saved. It will open next time.</string>
+    <string name="account_not_found">No account number found in the address. Choose the account in the app settings.</string>
+    <string name="note_title">Phone without Google services (microG only)?</string>
+    <string name="note_body">Such a phone cannot be located by Find Hub itself. It usually shows as “Device not reachable”. Only trackers set up on another phone with Google services work separately. To find the phone itself, use the FMD app (F-Droid) or iodeOS Find My Device.</string>
     <string name="browser_label">Browser</string>
     <string name="browser_default">System default</string>
     <string name="browser_dialog">Choose browser</string>
@@ -45,7 +50,7 @@
     <string name="g5_t">Check the tracker</string>
     <string name="g5_b">Open Find Hub on that phone. The tracker should be listed there.</string>
     <string name="g6_t">Use it here</string>
-    <string name="g6_b">Open Find Hub in this app. If the wrong Google account appears, choose the account number in the settings. A new location appears only when another participating Android phone passes by.</string>
+    <string name="g6_b">Open Find Hub in this app. If the wrong Google account appears, switch the account at the top right, open the menu of the browser tab (three dots) and tap Remember this account. The app then opens that account every time. A new location appears only when another participating Android phone passes by.</string>
     <string name="a1_t">You need an Apple device once</string>
     <string name="a1_b">Use an iPhone or iPad with a recent iOS. A Chipolo LOOP needs iOS 14.5 or newer. Sign in with your own Apple Account.</string>
     <string name="a2_t">Add the tracker</string>
@@ -58,7 +63,7 @@
     <string name="a5_b">A Chipolo LOOP works with Apple or Google, not both. To switch, remove it from one network and reset it first.</string>
     <string name="privacy_screen_title">What is tracked and processed</string>
     <string name="p1_title">In this app</string>
-    <string name="p1_body">Only a few settings are stored on your device: your network (Google or Apple), the Google account number, your browser, and the switches for opening at start and for the setup guide. To offer the browser choice, the app reads the names of installed browsers locally, and it reads the icon of the Google Find Hub app if that app is installed; neither leaves the device. The guide and its images are part of the app and load nothing. The app has no Internet permission, no own server, no analytics, no advertising and no crash reporting. Backups of its data are disabled.</string>
+    <string name="p1_body">Only a few settings are stored on your device: your network (Google or Apple), the Google account number, your browser, and the switches for opening at start and for the setup guide. The account number is saved only when you tap Remember this account in the browser tab; the app then reads the address of that page once, keeps only the number and discards the rest. To offer the browser choice, the app reads the names of installed browsers locally, and it reads the icon of the Google Find Hub app if that app is installed; neither leaves the device. The guide and its images are part of the app and load nothing. The app has no Internet permission, no own server, no analytics, no advertising and no crash reporting. Backups of its data are disabled.</string>
     <string name="p2_title">Never read by this app</string>
     <string name="p2_body">Your Google or Apple password, login tokens, cookies, device locations, tracker positions, contacts and your own location. The app also asks for no location, contacts or notification permission.</string>
     <string name="p3_title">Processed by your browser and the provider</string>

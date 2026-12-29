@@ -12,6 +12,11 @@
     <string name="svc_apple_hint">iPhone, iPad, Mac und Tracker wie Chipolo LOOP</string>
     <string name="account_label">Google-Konto</string>
     <string name="account_value">Konto %1$d im Browser</string>
+    <string name="save_account">Dieses Konto merken</string>
+    <string name="account_saved">Konto %1$d gespeichert. Es wird beim nächsten Mal geöffnet.</string>
+    <string name="account_not_found">In der Adresse wurde keine Kontonummer gefunden. Wähle das Konto in den App-Einstellungen.</string>
+    <string name="note_title">Handy ohne Google-Dienste (nur microG)?</string>
+    <string name="note_body">Ein solches Handy kann von Find Hub selbst nicht geortet werden. Es erscheint meist als „Gerät nicht erreichbar“. Nur Tracker, die auf einem anderen Handy mit Google-Diensten eingerichtet wurden, funktionieren separat. Um das Handy selbst zu finden, nutze die FMD-App (F-Droid) oder iodéOS Find My Device.</string>
     <string name="browser_label">Browser</string>
     <string name="browser_default">Systemstandard</string>
     <string name="browser_dialog">Browser wählen</string>
@@ -45,7 +50,7 @@
     <string name="g5_t">Tracker prüfen</string>
     <string name="g5_b">Öffne Find Hub auf diesem Handy. Der Tracker sollte dort aufgelistet sein.</string>
     <string name="g6_t">Hier nutzen</string>
-    <string name="g6_b">Öffne Find Hub in dieser App. Erscheint das falsche Google-Konto, wähle in den Einstellungen die Kontonummer. Ein neuer Standort erscheint nur, wenn ein anderes teilnehmendes Android-Handy vorbeikommt.</string>
+    <string name="g6_b">Öffne Find Hub in dieser App. Erscheint das falsche Google-Konto, wechsle oben rechts das Konto, öffne das Menü des Browser-Tabs (drei Punkte) und tippe auf Dieses Konto merken. Die App öffnet dann immer dieses Konto. Ein neuer Standort erscheint nur, wenn ein anderes teilnehmendes Android-Handy vorbeikommt.</string>
     <string name="a1_t">Einmalig ein Apple-Gerät nötig</string>
     <string name="a1_b">Nutze ein iPhone oder iPad mit aktuellem iOS. Ein Chipolo LOOP braucht iOS 14.5 oder neuer. Melde dich mit deiner eigenen Apple-ID an.</string>
     <string name="a2_t">Tracker hinzufügen</string>
@@ -58,7 +63,7 @@
     <string name="a5_b">Ein Chipolo LOOP arbeitet mit Apple oder Google, nicht mit beiden. Zum Wechseln entferne ihn zuerst aus dem einen Netzwerk und setze ihn zurück.</string>
     <string name="privacy_screen_title">Was getrackt und verarbeitet wird</string>
     <string name="p1_title">In dieser App</string>
-    <string name="p1_body">Auf deinem Gerät werden nur wenige Einstellungen gespeichert: dein Netzwerk (Google oder Apple), die Google-Kontonummer, dein Browser und die Schalter für Öffnen beim Start und für die Anleitung. Für die Browserauswahl liest die App lokal die Namen installierter Browser und, falls installiert, das Symbol der Google-Find-Hub-App; beides verlässt das Gerät nie. Anleitung und Bilder sind Teil der App und laden nichts nach. Die App hat keine Internetberechtigung, keinen eigenen Server, keine Analyse, keine Werbung und keine Absturzberichte. Datensicherungen der App sind abgeschaltet.</string>
+    <string name="p1_body">Auf deinem Gerät werden nur wenige Einstellungen gespeichert: dein Netzwerk (Google oder Apple), die Google-Kontonummer, dein Browser und die Schalter für Öffnen beim Start und für die Anleitung. Die Kontonummer wird nur gespeichert, wenn du im Browser-Tab auf Dieses Konto merken tippst; die App liest dann einmalig die Adresse dieser Seite, behält nur die Nummer und verwirft den Rest. Für die Browserauswahl liest die App lokal die Namen installierter Browser und, falls installiert, das Symbol der Google-Find-Hub-App; beides verlässt das Gerät nie. Anleitung und Bilder sind Teil der App und laden nichts nach. Die App hat keine Internetberechtigung, keinen eigenen Server, keine Analyse, keine Werbung und keine Absturzberichte. Datensicherungen der App sind abgeschaltet.</string>
     <string name="p2_title">Wird von dieser App nie gelesen</string>
     <string name="p2_body">Dein Google- oder Apple-Passwort, Anmeldetokens, Cookies, Gerätestandorte, Tracker-Positionen, Kontakte und dein eigener Standort. Die App fragt auch keine Berechtigung für Standort, Kontakte oder Benachrichtigungen an.</string>
     <string name="p3_title">Verarbeitet von Browser und Anbieter</string>

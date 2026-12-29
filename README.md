@@ -7,12 +7,16 @@ Inoffizielle Android-App, die Googles Find Hub oder Apples iCloud „Geräte suc
 ### Funktionen
 
 - Start-Assistent: Beim ersten Start wählst du „Google Find Hub“ oder „Apple Wo ist?“ und bekommst eine bebilderte Schritt-für-Schritt-Anleitung. Google: Handy, Konto, Tracker koppeln, Chipolo-App (optional, mit Zusatzfunktionen), Offline-Ortung, prüfen, hier nutzen. Apple: Apple-Gerät, Tracker hinzufügen, Extras, iCloud, ein Netzwerk zur Zeit. Die Anleitung lässt sich beim Start abschalten und jederzeit über „Einrichtungsanleitung“ öffnen.
-- Google-Konto: In den Einstellungen wählst du die Kontonummer (Reihenfolge der angemeldeten Konten im Browser). Die App öffnet danach `google.com/android/find/u/N/` mit dieser Nummer, damit nicht immer das Standardkonto erscheint.
+- Google-Konto merken: Wechsle im Browser-Tab oben rechts das Konto, öffne das Menü (drei Punkte) und tippe auf „Dieses Konto merken“. Die App speichert die Kontonummer aus der Adresse (`google.com/android/find/u/N/`) und öffnet danach immer dieses Konto. Alternativ wählst du die Nummer in den Einstellungen. Ob das Menü in jedem Browser verfügbar ist, hängt vom Browser ab.
 - Öffnet das gewählte Netzwerk beim Start im Browser-Tab (abschaltbar): Google Find Hub oder `icloud.com/find`.
 - Browserauswahl: Systemstandard oder ein installierter Browser.
 - Modernes, helles Interface auf Deutsch und Englisch (folgt der Systemsprache).
 - Datenschutzseite, die zeigt, was gespeichert, nie gelesen und von Browser und Anbieter verarbeitet wird.
 - Hinweis auf iodéOS „Find My Device“.
+
+### Handy ohne Google-Dienste (nur microG)
+
+Ein solches Handy kann von Find Hub selbst nicht zuverlässig geortet werden; es erscheint meist als „Gerät nicht erreichbar“. Nur Tracker, die auf einem anderen Handy mit Google-Diensten eingerichtet wurden, funktionieren separat. Diese App kann daran nichts ändern. Um das Handy selbst zu finden, eignen sich die FMD-App (F-Droid) oder iodéOS Find My Device.
 
 ### Symbole und Logos
 
@@ -29,7 +33,7 @@ Die App zeigt das Symbol der Google-Find-Hub-App, wenn diese auf dem Handy insta
 
 - Keine Internetberechtigung, keine Werbung, keine Analyse, kein eigener Server, keine Absturzberichte.
 - Gespeichert werden nur Netzwerk, Google-Kontonummer, Browser und die Schalter für Start und Anleitung. Datensicherungen sind abgeschaltet.
-- Die App liest weder Passwörter, Anmeldetokens, Cookies, Standorte noch Tracker-Positionen und benötigt keine Berechtigungen.
+- Die App liest weder Passwörter, Anmeldetokens, Cookies, Standorte noch Tracker-Positionen und benötigt keine Berechtigungen. Nur wenn du „Dieses Konto merken“ tippst, liest sie einmalig die Seitenadresse und behält nur die Kontonummer.
 - Nur https-Adressen; die Verschlüsselung übernimmt dein Browser. Die Teilen-Funktion des Tabs ist aus.
 - Grenze: Google, Apple und dein Browser verarbeiten beim Aufruf unter anderem IP-Adresse, Kontositzung und Gerätedaten. Details: [PRIVACY.md](PRIVACY.md).
 
@@ -48,12 +52,16 @@ Unofficial Android app that opens Google Find Hub or Apple iCloud Find Devices d
 ### Features
 
 - Setup assistant: at first start you choose Google Find Hub or Apple Find My and get an illustrated step-by-step guide. Google: phone, account, pairing the tracker, Chipolo app (optional, with extra features), offline finding, checking, using it here. Apple: Apple device, adding the tracker, extras, iCloud, one network at a time. You can turn the guide off at start and open it any time via Setup guide.
-- Google account: in the settings you choose the account number (order of signed-in accounts in your browser). The app then opens `google.com/android/find/u/N/` with that number, so the default account is not always shown.
+- Remember Google account: switch the account at the top right of the browser tab, open the menu (three dots) and tap "Remember this account". The app saves the account number from the address (`google.com/android/find/u/N/`) and always opens that account afterwards. You can also pick the number in the settings. Whether the menu item is available depends on your browser.
 - Opens the chosen network at start in a browser tab (can be turned off): Google Find Hub or `icloud.com/find`.
 - Browser choice: system default or an installed browser.
 - Modern, light interface in English and German (follows the system language).
 - Privacy screen showing what is stored, never read, and processed by the browser and the provider.
 - Pointer to iodeOS Find My Device.
+
+### Phone without Google services (microG only)
+
+Such a phone cannot be reliably located by Find Hub itself; it usually shows as "Device not reachable". Only trackers set up on another phone with Google services work separately. This app cannot change that. To find the phone itself, use the FMD app (F-Droid) or iodeOS Find My Device.
 
 ### Icons and logos
 
@@ -70,7 +78,7 @@ The app shows the icon of the Google Find Hub app if it is installed on the phon
 
 - No Internet permission, no ads, no analytics, no own server, no crash reporting.
 - Only the network, Google account number, browser and the start and guide switches are stored. Backups are disabled.
-- The app reads no passwords, login tokens, cookies, locations or tracker positions and needs no permissions.
+- The app reads no passwords, login tokens, cookies, locations or tracker positions and needs no permissions. Only when you tap "Remember this account" does it read the page address once and keep just the account number.
 - https addresses only; your browser handles encryption. The tab share function is off.
 - Limit: Google, Apple and your browser process data such as IP address, account session and device data when you open the page. Details: [PRIVACY.md](PRIVACY.md).
 

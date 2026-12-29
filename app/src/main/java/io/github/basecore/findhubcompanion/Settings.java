@@ -7,6 +7,7 @@ final class Settings {
     static final String GOOGLE = "google";
     static final String APPLE = "apple";
     static final String APPLE_URL = "https://www.icloud.com/find";
+    static final String GOOGLE_PREFIX = "https://www.google.com/android/find/";
     static final int ACCOUNT_COUNT = 6;
 
     private Settings() {}
@@ -25,7 +26,7 @@ final class Settings {
 
     static int googleAccount(Context c) {
         int value = prefs(c).getInt("google_account", 0);
-        return value >= 0 && value < ACCOUNT_COUNT ? value : 0;
+        return value >= 0 && value < 100 ? value : 0;
     }
 
     static void setGoogleAccount(Context c, int value) {
@@ -34,7 +35,7 @@ final class Settings {
 
     static String openUrl(Context c, String service) {
         if (APPLE.equals(service)) return APPLE_URL;
-        return "https://www.google.com/android/find/u/" + googleAccount(c) + "/";
+        return GOOGLE_PREFIX + "u/" + googleAccount(c) + "/";
     }
 
     static String url(Context c) {

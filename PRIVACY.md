@@ -2,9 +2,9 @@
 
 ## Deutsch
 
-**Version 0.5.0.** Die APK hat keine Internetberechtigung (im Manifest ausdrücklich entfernt) und fordert keine Berechtigungen an. Sie enthält keine Werbung, Analyse, Telemetrie, Absturzberichte oder Google-Bibliotheken und hat keinen eigenen Server. Datensicherungen und unverschlüsselter Datenverkehr sind abgeschaltet.
+**Version 0.6.0.** Die APK hat keine Internetberechtigung (im Manifest ausdrücklich entfernt) und fordert keine Berechtigungen an. Sie enthält keine Werbung, Analyse, Telemetrie, Absturzberichte oder Google-Bibliotheken und hat keinen eigenen Server. Datensicherungen und unverschlüsselter Datenverkehr sind abgeschaltet.
 
-**Auf dem Gerät gespeichert:** Netzwerk (Google oder Apple), Google-Kontonummer, gewählter Browser sowie die Schalter „Beim Start öffnen“ und „Anleitung beim Start zeigen“. Für die Browserauswahl liest die App lokal die Namen installierter Browser und, falls installiert, das Symbol der Google-Find-Hub-App; beides verlässt das Gerät nie. Anleitung und Bilder sind Teil der App.
+**Auf dem Gerät gespeichert:** Netzwerk (Google oder Apple), Google-Kontonummer, gewählter Browser sowie die Schalter „Beim Start öffnen“ und „Anleitung beim Start zeigen“. Die Kontonummer wird nur gespeichert, wenn du im Browser-Tab auf „Dieses Konto merken“ tippst; die App liest dann einmalig die Adresse dieser Seite, behält nur die Nummer und verwirft den Rest. Für die Browserauswahl liest die App lokal die Namen installierter Browser und, falls installiert, das Symbol der Google-Find-Hub-App; beides verlässt das Gerät nie. Anleitung und Bilder sind Teil der App.
 
 **Von der App nie gelesen:** Google- oder Apple-Passwort, Anmeldetokens, Cookies, Gerätestandorte, Tracker-Positionen, Kontakte, eigener Standort.
 
@@ -18,9 +18,9 @@
 
 ## English
 
-**Version 0.5.0.** The APK has no Internet permission (explicitly removed in the manifest) and requests no permissions. It contains no advertising, analytics, telemetry, crash reporting or Google libraries and has no own server. Backups and cleartext traffic are disabled.
+**Version 0.6.0.** The APK has no Internet permission (explicitly removed in the manifest) and requests no permissions. It contains no advertising, analytics, telemetry, crash reporting or Google libraries and has no own server. Backups and cleartext traffic are disabled.
 
-**Stored on the device:** network (Google or Apple), Google account number, chosen browser and the switches "open at start" and "show setup guide at start". To offer the browser choice, the app reads the names of installed browsers locally and, if installed, the icon of the Google Find Hub app; neither leaves the device. The guide and its images are part of the app.
+**Stored on the device:** network (Google or Apple), Google account number, chosen browser and the switches "open at start" and "show setup guide at start". The account number is saved only when you tap "Remember this account" in the browser tab; the app then reads that page's address once, keeps only the number and discards the rest. To offer the browser choice, the app reads the names of installed browsers locally and, if installed, the icon of the Google Find Hub app; neither leaves the device. The guide and its images are part of the app.
 
 **Never read by the app:** Google or Apple password, login tokens, cookies, device locations, tracker positions, contacts, your own location.
 

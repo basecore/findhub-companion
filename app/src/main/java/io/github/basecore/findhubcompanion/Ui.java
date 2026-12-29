@@ -67,6 +67,16 @@ final class Ui {
         return box(c, 0);
     }
 
+    static LinearLayout note(Context c) {
+        LinearLayout note = card(c);
+        note.setBackground(round(c, PRIMARY_SOFT, 24));
+        note.addView(text(c, c.getString(R.string.note_title), 16, TEXT, true));
+        TextView body = text(c, c.getString(R.string.note_body), 14, TEXT_SOFT, false);
+        body.setPadding(0, dp(c, 6), 0, 0);
+        note.addView(body);
+        return note;
+    }
+
     static void ripple(View view) {
         TypedValue value = new TypedValue();
         view.getContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground, value, true);

@@ -45,6 +45,7 @@ public final class GuideActivity extends Activity {
         title.setPadding(Ui.dp(this, 16), 0, 0, 0);
         header.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
         page.addView(header);
+        if (!apple) page.addView(Ui.note(this));
 
         int[][] steps = apple ? APPLE_STEPS : GOOGLE_STEPS;
         for (int i = 0; i < steps.length; i++) {

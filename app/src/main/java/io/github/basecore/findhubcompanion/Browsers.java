@@ -1,6 +1,7 @@
 package io.github.basecore.findhubcompanion;
 
 import android.app.Activity;
+import android.app.PendingIntent;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -47,12 +48,17 @@ final class Browsers {
     static void open(Activity a, String url) {
         Uri uri = Uri.parse(url);
         String pkg = Settings.browser(a);
-        CustomTabsIntent tab = new CustomTabsIntent.Builder()
+        CustomTabsIntent.Builder builder = new CustomTabsIntent.Builder()
             .setShareState(CustomTabsIntent.SHARE_STATE_OFF)
             .setShowTitle(true)
             .setColorScheme(CustomTabsIntent.COLOR_SCHEME_SYSTEM)
-            .setDefaultColorSchemeParams(new CustomTabColorSchemeParams.Builder().setToolbarColor(Ui.BACKGROUND).build())
-            .build();
+            .setDefaultColorSchemeParams(new CustomTabColorSchemeParams.Builder().setToolbarColor(Ui.BACKGROUND).build());
+        if (url.startsWith(Settings.GOOGLE_PREFIX)) {
+            PendingIntent save = PendingIntent.getActivity(a, 0, new Intent(a, AccountActivity.class),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE);
+            builder.addMenuItem(a.getString(R.string.save_account), save);
+        }
+        CustomTabsIntent tab = builder.build();
         if (!pkg.isEmpty()) tab.intent.setPackage(pkg);
         try {
             tab.launchUrl(a, uri);

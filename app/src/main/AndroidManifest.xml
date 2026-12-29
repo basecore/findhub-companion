@@ -19,5 +19,6 @@
         <activity android:name=".ChooserActivity" android:exported="false" />
         <activity android:name=".GuideActivity" android:exported="false" />
         <activity android:name=".PrivacyActivity" android:exported="false" />
+        <activity android:name=".AccountActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
     </application>
 </manifest>

@@ -49,6 +49,7 @@ public final class MainActivity extends Activity {
         hero.addView(Ui.text(this, getString(apple ? R.string.main_text_apple : R.string.main_text), 17, Ui.TEXT, false));
         hero.addView(Ui.button(this, getString(apple ? R.string.open_icloud : R.string.open_find_hub), true, v -> Browsers.open(this, Settings.url(this))));
         page.addView(hero);
+        if (!apple) page.addView(Ui.note(this));
 
         LinearLayout settings = Ui.group(this);
         settings.addView(Ui.row(this, getString(R.string.service_label), getString(apple ? R.string.svc_apple : R.string.svc_google), v -> chooseService()));
