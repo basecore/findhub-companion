@@ -3,8 +3,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/basecore/findhub-companion/releases/latest"><img src="https://img.shields.io/badge/Download-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/basecore/findhub-companion/releases/latest"><img src="https://img.shields.io/github/v/release/basecore/findhub-companion?label=Release&color=0B57D0" alt="Release"></a>
   <a href="https://github.com/basecore/findhub-companion/actions/workflows/build-apk.yml"><img src="https://github.com/basecore/findhub-companion/actions/workflows/build-apk.yml/badge.svg" alt="Build"></a>
-  <img src="https://img.shields.io/badge/Version-2026.12.29-0B57D0" alt="Version 2026.12.29">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+">
   <img src="https://img.shields.io/badge/Internet%20permission-none-2E7D32" alt="No Internet permission">
   <img src="https://img.shields.io/badge/Tracking-none-2E7D32" alt="No tracking">
@@ -38,6 +42,14 @@
 ## 🇩🇪 Deutsch
 
 **Find Hub Companion** ist eine inoffizielle, datensparsame Android-App. Sie öffnet Googles Find Hub oder Apples iCloud „Geräte suchen“ im Browser deiner Wahl und führt dich bebildert durch die Einrichtung von Android-Geräten und Trackern wie dem Chipolo LOOP. Gedacht für Handys, auf denen die native Find-Hub-App nicht gut funktioniert, etwa mit microG. Sie ist kein Google- oder Apple-Produkt und kein eigenes Ortungsnetzwerk.
+
+### Download und Installation
+
+1. Öffne die [neueste Version](https://github.com/basecore/findhub-companion/releases/latest) und lade `findhub-companion-<Version>.apk` herunter.
+2. Öffne die Datei. Android fragt gegebenenfalls, ob die Installation aus dieser Quelle erlaubt sein soll.
+3. Optional: Prüfe die Datei mit `sha256sum -c SHA256SUMS.txt`.
+
+Voraussetzung ist Android 8.0 oder neuer. Die APK wird von GitHub Actions gebaut ([BUILD.md](BUILD.md)). Ist im Repository kein Release-Schlüssel hinterlegt, ist sie debug-signiert; eine spätere, fest signierte Version lässt sich dann nicht darüber installieren, die App muss einmal deinstalliert werden.
 
 ### Funktionen
 
@@ -76,13 +88,9 @@ Keine Internetberechtigung, kein eigener Server, keine Werbung, keine Analyse, k
 
 Die App zeigt das Symbol der Google-Find-Hub-App, wenn sie installiert ist, sonst eigene neutrale Symbole. Offizielle Logos von Google oder Apple liegen nicht im Repository. Wer sie im Rahmen der Markenrichtlinien selbst nutzen will, legt `logo_google.png` und/oder `logo_apple.png` in `app/src/main/res/drawable-nodpi/`.
 
-### Installation und Bau
-
-Android 8.0 oder neuer. Die Test-APK entsteht per GitHub Actions ([BUILD.md](BUILD.md)) und ist debug-signiert. Für eine öffentliche Version fehlen noch ein fester Release-Schlüssel, eine Lizenz und Tests auf Geräten mit und ohne Google Play-Dienste.
-
 ### Version und Kontakt
 
-Die Version trägt das Erstellungsdatum (`JJJJ.MM.TT`) plus Build-Nummer, aktuell **2026.12.29**. Entwickelt von **Sebastian Rößer** mit KI-Unterstützung. Kontakt: [basecore@gmx.de](mailto:basecore@gmx.de). Projekt: [github.com/basecore/findhub-companion](https://github.com/basecore/findhub-companion).
+Die Version trägt das Erstellungsdatum (`JJJJ.MM.TT`) plus Build-Nummer, aktuell **2026.12.29**. Neue Releases entstehen, indem `release/VERSION` geändert wird; ein GitHub-Workflow baut die APK, setzt den Tag `v<Version>` und veröffentlicht sie. Entwickelt von **Sebastian Rößer** mit KI-Unterstützung. Kontakt: [basecore@gmx.de](mailto:basecore@gmx.de). Projekt: [github.com/basecore/findhub-companion](https://github.com/basecore/findhub-companion).
 
 Inoffizielle App, nicht mit Google, Apple oder iodé verbunden und nicht von ihnen autorisiert.
 
@@ -94,6 +102,14 @@ Inoffizielle App, nicht mit Google, Apple oder iodé verbunden und nicht von ihn
 ## 🇬🇧 English
 
 **Find Hub Companion** is an unofficial, privacy-first Android app. It opens Google Find Hub or Apple iCloud Find Devices in the browser of your choice and guides you with illustrated steps through setting up Android devices and trackers such as the Chipolo LOOP. It is meant for phones where the native Find Hub app does not work well, for example with microG. It is not a Google or Apple product and not a tracking network of its own.
+
+### Download and install
+
+1. Open the [latest release](https://github.com/basecore/findhub-companion/releases/latest) and download `findhub-companion-<version>.apk`.
+2. Open the file. Android may ask you to allow installing from this source.
+3. Optional: verify the file with `sha256sum -c SHA256SUMS.txt`.
+
+Requires Android 8.0 or newer. The APK is built by GitHub Actions ([BUILD.md](BUILD.md)). If no release key is stored in the repository, it is debug-signed; a later version signed with a permanent key cannot be installed over it, so the app has to be uninstalled once.
 
 ### Features
 
@@ -132,13 +148,9 @@ No Internet permission, no own server, no ads, no analytics, no crash reports, b
 
 The app shows the icon of the Google Find Hub app if it is installed, otherwise its own neutral icons. Official Google or Apple logos are not in the repository. If you want to use them within the brand guidelines, put `logo_google.png` and/or `logo_apple.png` into `app/src/main/res/drawable-nodpi/`.
 
-### Install and build
-
-Android 8.0 or newer. The test APK is built by GitHub Actions ([BUILD.md](BUILD.md)) and is debug-signed. A public release still needs a permanent release key, a license and testing on devices with and without Google Play services.
-
 ### Version and contact
 
-The version carries the creation date (`YYYY.MM.DD`) plus a build number, currently **2026.12.29**. Developed by **Sebastian Rößer** with AI assistance. Contact: [basecore@gmx.de](mailto:basecore@gmx.de). Project: [github.com/basecore/findhub-companion](https://github.com/basecore/findhub-companion).
+The version carries the creation date (`YYYY.MM.DD`) plus a build number, currently **2026.12.29**. New releases are created by changing `release/VERSION`; a GitHub workflow builds the APK, sets the tag `v<version>` and publishes it. Developed by **Sebastian Rößer** with AI assistance. Contact: [basecore@gmx.de](mailto:basecore@gmx.de). Project: [github.com/basecore/findhub-companion](https://github.com/basecore/findhub-companion).
 
 Unofficial app, not affiliated with or authorized by Google, Apple or iodé.
 
@@ -150,6 +162,14 @@ Unofficial app, not affiliated with or authorized by Google, Apple or iodé.
 ## 🇫🇷 Français
 
 **Find Hub Companion** est une application Android non officielle, respectueuse de la vie privée. Elle ouvre Google Find Hub ou Apple iCloud « Localiser » dans le navigateur de votre choix et vous guide, avec des images, dans la configuration d’appareils Android et de traceurs comme le Chipolo LOOP. Elle est pensée pour les téléphones où l’app Find Hub native fonctionne mal, par exemple avec microG. Ce n’est ni un produit Google ou Apple, ni un réseau de localisation propre.
+
+### Téléchargement et installation
+
+1. Ouvrez la [dernière version](https://github.com/basecore/findhub-companion/releases/latest) et téléchargez `findhub-companion-<version>.apk`.
+2. Ouvrez le fichier. Android peut demander d’autoriser l’installation depuis cette source.
+3. Facultatif : vérifiez le fichier avec `sha256sum -c SHA256SUMS.txt`.
+
+Android 8.0 ou plus récent requis. L’APK est construit par GitHub Actions ([BUILD.md](BUILD.md)). Si aucune clé de publication n’est enregistrée dans le dépôt, elle est signée en debug ; une version ultérieure signée avec une clé permanente ne s’installera pas par-dessus, il faudra désinstaller l’app une fois.
 
 ### Fonctions
 
@@ -188,13 +208,9 @@ Aucune autorisation Internet, aucun serveur propre, aucune publicité, aucune an
 
 L’app affiche l’icône de l’app Google Find Hub si elle est installée, sinon ses propres icônes neutres. Les logos officiels de Google ou Apple ne sont pas dans le dépôt. Pour les utiliser dans le respect des chartes de marque, placez `logo_google.png` et/ou `logo_apple.png` dans `app/src/main/res/drawable-nodpi/`.
 
-### Installation et compilation
-
-Android 8.0 ou plus récent. L’APK de test est construit par GitHub Actions ([BUILD.md](BUILD.md)) et signé en debug. Une version publique exige encore une clé de publication permanente, une licence et des tests sur des appareils avec et sans services Google Play.
-
 ### Version et contact
 
-La version porte la date de création (`AAAA.MM.JJ`) plus un numéro de build, actuellement **2026.12.29**. Développé par **Sebastian Rößer** avec l’aide d’une IA. Contact : [basecore@gmx.de](mailto:basecore@gmx.de). Projet : [github.com/basecore/findhub-companion](https://github.com/basecore/findhub-companion).
+La version porte la date de création (`AAAA.MM.JJ`) plus un numéro de build, actuellement **2026.12.29**. Les nouvelles versions naissent en modifiant `release/VERSION` ; un workflow GitHub construit l’APK, pose le tag `v<version>` et la publie. Développé par **Sebastian Rößer** avec l’aide d’une IA. Contact : [basecore@gmx.de](mailto:basecore@gmx.de). Projet : [github.com/basecore/findhub-companion](https://github.com/basecore/findhub-companion).
 
 Application non officielle, sans lien avec Google, Apple ou iodé et non autorisée par eux.
 
