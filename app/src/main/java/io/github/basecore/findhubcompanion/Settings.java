@@ -6,8 +6,8 @@ import android.content.SharedPreferences;
 final class Settings {
     static final String GOOGLE = "google";
     static final String APPLE = "apple";
-    static final String GOOGLE_URL = "https://android.com/find";
     static final String APPLE_URL = "https://www.icloud.com/find";
+    static final int ACCOUNT_COUNT = 6;
 
     private Settings() {}
 
@@ -23,12 +23,22 @@ final class Settings {
         prefs(c).edit().putString("service", service).apply();
     }
 
-    static String urlFor(String service) {
-        return APPLE.equals(service) ? APPLE_URL : GOOGLE_URL;
+    static int googleAccount(Context c) {
+        int value = prefs(c).getInt("google_account", 0);
+        return value >= 0 && value < ACCOUNT_COUNT ? value : 0;
+    }
+
+    static void setGoogleAccount(Context c, int value) {
+        prefs(c).edit().putInt("google_account", value).apply();
+    }
+
+    static String openUrl(Context c, String service) {
+        if (APPLE.equals(service)) return APPLE_URL;
+        return "https://www.google.com/android/find/u/" + googleAccount(c) + "/";
     }
 
     static String url(Context c) {
-        return urlFor(service(c));
+        return openUrl(c, service(c));
     }
 
     static boolean guideAtStart(Context c) {

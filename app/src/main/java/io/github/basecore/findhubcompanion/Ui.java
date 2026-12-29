@@ -2,6 +2,7 @@ package io.github.basecore.findhubcompanion;
 
 import android.content.Context;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -100,6 +101,31 @@ final class Ui {
         view.setImageResource(resource);
         view.setBackground(round(c, background, sizeDp / 2));
         view.setPadding(dp(c, paddingDp), dp(c, paddingDp), dp(c, paddingDp), dp(c, paddingDp));
+        view.setLayoutParams(new LinearLayout.LayoutParams(dp(c, sizeDp), dp(c, sizeDp)));
+        return view;
+    }
+
+    static ImageView serviceIcon(Context c, String service, int sizeDp) {
+        boolean apple = Settings.APPLE.equals(service);
+        Drawable official = null;
+        if (!apple) {
+            try {
+                official = c.getPackageManager().getApplicationIcon("com.google.android.apps.adm");
+            } catch (Exception ignored) {
+                official = null;
+            }
+        }
+        if (official == null) {
+            int id = c.getResources().getIdentifier(apple ? "logo_apple" : "logo_google", "drawable", c.getPackageName());
+            if (id != 0) official = c.getDrawable(id);
+        }
+        if (official == null) {
+            return icon(c, apple ? R.drawable.ic_service_apple : R.drawable.ic_service_google, NAVY, sizeDp, 6);
+        }
+        ImageView view = new ImageView(c);
+        view.setImageDrawable(official);
+        view.setBackground(round(c, BACKGROUND, sizeDp / 2));
+        view.setPadding(dp(c, 8), dp(c, 8), dp(c, 8), dp(c, 8));
         view.setLayoutParams(new LinearLayout.LayoutParams(dp(c, sizeDp), dp(c, sizeDp)));
         return view;
     }

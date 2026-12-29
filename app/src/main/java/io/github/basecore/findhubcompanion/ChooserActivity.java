@@ -23,8 +23,8 @@ public final class ChooserActivity extends Activity {
         TextView sub = Ui.text(this, getString(R.string.chooser_sub), 15, Ui.TEXT_SOFT, false);
         sub.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 6));
         page.addView(sub);
-        page.addView(serviceCard(Settings.GOOGLE, R.drawable.ic_service_google, R.string.svc_google, R.string.svc_google_hint));
-        page.addView(serviceCard(Settings.APPLE, R.drawable.ic_service_apple, R.string.svc_apple, R.string.svc_apple_hint));
+        page.addView(serviceCard(Settings.GOOGLE, R.string.svc_google, R.string.svc_google_hint));
+        page.addView(serviceCard(Settings.APPLE, R.string.svc_apple, R.string.svc_apple_hint));
 
         LinearLayout options = Ui.group(this);
         options.addView(Ui.switchRow(this, getString(R.string.guide_at_start), Settings.guideAtStart(this), (view, checked) -> Settings.setGuideAtStart(this, checked)));
@@ -35,11 +35,11 @@ public final class ChooserActivity extends Activity {
         }));
     }
 
-    private LinearLayout serviceCard(String service, int icon, int title, int hint) {
+    private LinearLayout serviceCard(String service, int title, int hint) {
         LinearLayout card = Ui.card(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.addView(Ui.icon(this, icon, Ui.NAVY, 64, 6));
+        card.addView(Ui.serviceIcon(this, service, 64));
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
         texts.setPadding(Ui.dp(this, 16), 0, 0, 0);

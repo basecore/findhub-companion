@@ -12,6 +12,7 @@ public final class GuideActivity extends Activity {
         {R.drawable.ic_step_phone, R.string.g1_t, R.string.g1_b},
         {R.drawable.ic_step_account, R.string.g2_t, R.string.g2_b},
         {R.drawable.ic_step_tracker, R.string.g3_t, R.string.g3_b},
+        {R.drawable.ic_step_app, R.string.g3b_t, R.string.g3b_b},
         {R.drawable.ic_step_settings, R.string.g4_t, R.string.g4_b},
         {R.drawable.ic_step_check, R.string.g5_t, R.string.g5_b},
         {R.drawable.ic_step_browser, R.string.g6_t, R.string.g6_b}
@@ -19,7 +20,7 @@ public final class GuideActivity extends Activity {
     private static final int[][] APPLE_STEPS = {
         {R.drawable.ic_step_phone, R.string.a1_t, R.string.a1_b},
         {R.drawable.ic_step_tracker, R.string.a2_t, R.string.a2_b},
-        {R.drawable.ic_step_check, R.string.a3_t, R.string.a3_b},
+        {R.drawable.ic_step_app, R.string.a3_t, R.string.a3_b},
         {R.drawable.ic_step_browser, R.string.a4_t, R.string.a4_b},
         {R.drawable.ic_step_swap, R.string.a5_t, R.string.a5_b}
     };
@@ -39,7 +40,7 @@ public final class GuideActivity extends Activity {
 
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.addView(Ui.icon(this, apple ? R.drawable.ic_service_apple : R.drawable.ic_service_google, Ui.NAVY, 56, 6));
+        header.addView(Ui.serviceIcon(this, service, 56));
         TextView title = Ui.text(this, getString(apple ? R.string.guide_apple_title : R.string.guide_google_title), 22, Ui.TEXT, true);
         title.setPadding(Ui.dp(this, 16), 0, 0, 0);
         header.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
@@ -64,7 +65,7 @@ public final class GuideActivity extends Activity {
         LinearLayout options = Ui.group(this);
         options.addView(Ui.switchRow(this, getString(R.string.guide_at_start), Settings.guideAtStart(this), (view, checked) -> Settings.setGuideAtStart(this, checked)));
         page.addView(options);
-        page.addView(Ui.button(this, getString(apple ? R.string.open_icloud : R.string.open_find_hub), true, v -> Browsers.open(this, Settings.urlFor(service))));
+        page.addView(Ui.button(this, getString(apple ? R.string.open_icloud : R.string.open_find_hub), true, v -> Browsers.open(this, Settings.openUrl(this, service))));
         page.addView(Ui.button(this, getString(R.string.done), false, v -> finish()));
     }
 }

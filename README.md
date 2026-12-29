@@ -6,12 +6,17 @@ Inoffizielle Android-App, die Googles Find Hub oder Apples iCloud „Geräte suc
 
 ### Funktionen
 
-- Start-Assistent: Beim ersten Start wählst du „Google Find Hub“ oder „Apple Wo ist?“ und bekommst eine bebilderte Schritt-für-Schritt-Anleitung (Handy, Konto, Tracker koppeln, Offline-Ortung, prüfen, hier nutzen). Die Anleitung lässt sich beim Start abschalten und jederzeit über „Einrichtungsanleitung“ öffnen.
-- Öffnet das gewählte Netzwerk beim Start im Browser-Tab: `android.com/find` (Google) oder `icloud.com/find` (Apple). Das lässt sich abschalten.
+- Start-Assistent: Beim ersten Start wählst du „Google Find Hub“ oder „Apple Wo ist?“ und bekommst eine bebilderte Schritt-für-Schritt-Anleitung. Google: Handy, Konto, Tracker koppeln, Chipolo-App (optional, mit Zusatzfunktionen), Offline-Ortung, prüfen, hier nutzen. Apple: Apple-Gerät, Tracker hinzufügen, Extras, iCloud, ein Netzwerk zur Zeit. Die Anleitung lässt sich beim Start abschalten und jederzeit über „Einrichtungsanleitung“ öffnen.
+- Google-Konto: In den Einstellungen wählst du die Kontonummer (Reihenfolge der angemeldeten Konten im Browser). Die App öffnet danach `google.com/android/find/u/N/` mit dieser Nummer, damit nicht immer das Standardkonto erscheint.
+- Öffnet das gewählte Netzwerk beim Start im Browser-Tab (abschaltbar): Google Find Hub oder `icloud.com/find`.
 - Browserauswahl: Systemstandard oder ein installierter Browser.
 - Modernes, helles Interface auf Deutsch und Englisch (folgt der Systemsprache).
 - Datenschutzseite, die zeigt, was gespeichert, nie gelesen und von Browser und Anbieter verarbeitet wird.
 - Hinweis auf iodéOS „Find My Device“.
+
+### Symbole und Logos
+
+Die App zeigt das Symbol der Google-Find-Hub-App, wenn diese auf dem Handy installiert ist. Sonst verwendet sie eigene neutrale Symbole. Offizielle Logos von Google oder Apple sind nicht im Repository enthalten. Wer sie selbst und im Rahmen der jeweiligen Markenrichtlinien einsetzen möchte, legt `logo_google.png` und/oder `logo_apple.png` in `app/src/main/res/drawable-nodpi/`; die App verwendet sie dann automatisch.
 
 ### Wichtige Grenzen
 
@@ -23,7 +28,7 @@ Inoffizielle Android-App, die Googles Find Hub oder Apples iCloud „Geräte suc
 ### Datenschutz
 
 - Keine Internetberechtigung, keine Werbung, keine Analyse, kein eigener Server, keine Absturzberichte.
-- Gespeichert werden nur Netzwerk, Browser und die Schalter für Start und Anleitung. Datensicherungen sind abgeschaltet.
+- Gespeichert werden nur Netzwerk, Google-Kontonummer, Browser und die Schalter für Start und Anleitung. Datensicherungen sind abgeschaltet.
 - Die App liest weder Passwörter, Anmeldetokens, Cookies, Standorte noch Tracker-Positionen und benötigt keine Berechtigungen.
 - Nur https-Adressen; die Verschlüsselung übernimmt dein Browser. Die Teilen-Funktion des Tabs ist aus.
 - Grenze: Google, Apple und dein Browser verarbeiten beim Aufruf unter anderem IP-Adresse, Kontositzung und Gerätedaten. Details: [PRIVACY.md](PRIVACY.md).
@@ -42,12 +47,17 @@ Unofficial Android app that opens Google Find Hub or Apple iCloud Find Devices d
 
 ### Features
 
-- Setup assistant: at first start you choose Google Find Hub or Apple Find My and get an illustrated step-by-step guide (phone, account, pairing the tracker, offline finding, checking, using it here). You can turn the guide off at start and open it any time via Setup guide.
-- Opens the chosen network at start in a browser tab: `android.com/find` (Google) or `icloud.com/find` (Apple). This can be turned off.
+- Setup assistant: at first start you choose Google Find Hub or Apple Find My and get an illustrated step-by-step guide. Google: phone, account, pairing the tracker, Chipolo app (optional, with extra features), offline finding, checking, using it here. Apple: Apple device, adding the tracker, extras, iCloud, one network at a time. You can turn the guide off at start and open it any time via Setup guide.
+- Google account: in the settings you choose the account number (order of signed-in accounts in your browser). The app then opens `google.com/android/find/u/N/` with that number, so the default account is not always shown.
+- Opens the chosen network at start in a browser tab (can be turned off): Google Find Hub or `icloud.com/find`.
 - Browser choice: system default or an installed browser.
 - Modern, light interface in English and German (follows the system language).
 - Privacy screen showing what is stored, never read, and processed by the browser and the provider.
 - Pointer to iodeOS Find My Device.
+
+### Icons and logos
+
+The app shows the icon of the Google Find Hub app if it is installed on the phone. Otherwise it uses its own neutral icons. Official Google or Apple logos are not part of the repository. If you want to use them yourself and within the respective brand guidelines, put `logo_google.png` and/or `logo_apple.png` into `app/src/main/res/drawable-nodpi/`; the app then uses them automatically.
 
 ### Important limits
 
@@ -59,7 +69,7 @@ Unofficial Android app that opens Google Find Hub or Apple iCloud Find Devices d
 ### Privacy
 
 - No Internet permission, no ads, no analytics, no own server, no crash reporting.
-- Only the network, browser and the start and guide switches are stored. Backups are disabled.
+- Only the network, Google account number, browser and the start and guide switches are stored. Backups are disabled.
 - The app reads no passwords, login tokens, cookies, locations or tracker positions and needs no permissions.
 - https addresses only; your browser handles encryption. The tab share function is off.
 - Limit: Google, Apple and your browser process data such as IP address, account session and device data when you open the page. Details: [PRIVACY.md](PRIVACY.md).

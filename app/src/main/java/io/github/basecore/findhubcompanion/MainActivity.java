@@ -39,7 +39,7 @@ public final class MainActivity extends Activity {
 
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.addView(Ui.icon(this, apple ? R.drawable.ic_service_apple : R.drawable.ic_service_google, Ui.NAVY, 56, 6));
+        header.addView(Ui.serviceIcon(this, Settings.service(this), 56));
         TextView name = Ui.text(this, getString(R.string.app_name), 24, Ui.TEXT, true);
         name.setPadding(Ui.dp(this, 16), 0, 0, 0);
         header.addView(name);
@@ -52,6 +52,10 @@ public final class MainActivity extends Activity {
 
         LinearLayout settings = Ui.group(this);
         settings.addView(Ui.row(this, getString(R.string.service_label), getString(apple ? R.string.svc_apple : R.string.svc_google), v -> chooseService()));
+        if (!apple) {
+            settings.addView(Ui.divider(this));
+            settings.addView(Ui.row(this, getString(R.string.account_label), getString(R.string.account_value, Settings.googleAccount(this) + 1), v -> chooseAccount()));
+        }
         settings.addView(Ui.divider(this));
         settings.addView(Ui.row(this, getString(R.string.browser_label), Browsers.name(this, Settings.browser(this)), v -> chooseBrowser()));
         settings.addView(Ui.divider(this));
@@ -80,6 +84,18 @@ public final class MainActivity extends Activity {
             .setTitle(R.string.service_label)
             .setItems(labels, (dialog, index) -> {
                 Settings.setService(this, index == 0 ? Settings.GOOGLE : Settings.APPLE);
+                setContentView(buildPage());
+            })
+            .show();
+    }
+
+    private void chooseAccount() {
+        String[] labels = new String[Settings.ACCOUNT_COUNT];
+        for (int i = 0; i < labels.length; i++) labels[i] = getString(R.string.account_value, i + 1);
+        new AlertDialog.Builder(this)
+            .setTitle(R.string.account_label)
+            .setItems(labels, (dialog, index) -> {
+                Settings.setGoogleAccount(this, index);
                 setContentView(buildPage());
             })
             .show();
