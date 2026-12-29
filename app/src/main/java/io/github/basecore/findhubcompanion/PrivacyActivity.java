@@ -1,11 +1,10 @@
 package io.github.basecore.findhubcompanion;
 
-import android.app.Activity;
 import android.os.Bundle;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 
-public final class PrivacyActivity extends Activity {
+public final class PrivacyActivity extends BaseActivity {
     private static final int[][] SECTIONS = {
         {R.string.p1_title, R.string.p1_body},
         {R.string.p2_title, R.string.p2_body},

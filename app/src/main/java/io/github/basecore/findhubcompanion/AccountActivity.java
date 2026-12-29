@@ -1,13 +1,12 @@
 package io.github.basecore.findhubcompanion;
 
-import android.app.Activity;
 import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Toast;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public final class AccountActivity extends Activity {
+public final class AccountActivity extends BaseActivity {
     private static final Pattern ACCOUNT = Pattern.compile("/android/find/u/(\\d{1,2})");
 
     @Override public void onCreate(Bundle state) {

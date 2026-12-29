@@ -1,13 +1,13 @@
 package io.github.basecore.findhubcompanion;
 
-import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-public final class GuideActivity extends Activity {
+public final class GuideActivity extends BaseActivity {
     private static final int[][] GOOGLE_STEPS = {
         {R.drawable.ic_step_phone, R.string.g1_t, R.string.g1_b},
         {R.drawable.ic_step_account, R.string.g2_t, R.string.g2_b},
@@ -66,6 +66,7 @@ public final class GuideActivity extends Activity {
         LinearLayout options = Ui.group(this);
         options.addView(Ui.switchRow(this, getString(R.string.guide_at_start), Settings.guideAtStart(this), (view, checked) -> Settings.setGuideAtStart(this, checked)));
         page.addView(options);
+        if (!apple) page.addView(Ui.button(this, getString(R.string.pick_account), false, v -> startActivity(new Intent(this, AccountPickerActivity.class))));
         page.addView(Ui.button(this, getString(apple ? R.string.open_icloud : R.string.open_find_hub), true, v -> Browsers.open(this, Settings.openUrl(this, service))));
         page.addView(Ui.button(this, getString(R.string.done), false, v -> finish()));
     }

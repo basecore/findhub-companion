@@ -1,6 +1,5 @@
 package io.github.basecore.findhubcompanion;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -8,7 +7,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-public final class ChooserActivity extends Activity {
+public final class ChooserActivity extends BaseActivity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         ScrollView scroll = new ScrollView(this);
@@ -49,7 +48,11 @@ public final class ChooserActivity extends Activity {
         Ui.ripple(card);
         card.setOnClickListener(v -> {
             Settings.setService(this, service);
-            startActivity(new Intent(this, GuideActivity.class).putExtra("service", service));
+            if (Settings.GOOGLE.equals(service) && !Settings.hasGoogleAccount(this)) {
+                startActivity(new Intent(this, AccountPickerActivity.class).putExtra("then_guide", true));
+            } else {
+                startActivity(new Intent(this, GuideActivity.class).putExtra("service", service));
+            }
         });
         return card;
     }

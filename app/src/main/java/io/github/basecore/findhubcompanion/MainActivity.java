@@ -1,6 +1,5 @@
 package io.github.basecore.findhubcompanion;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
@@ -12,8 +11,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public final class MainActivity extends Activity {
+public final class MainActivity extends BaseActivity {
     private static final String IODE_INFO = "https://blog.iode.tech/find-my-device-find-your-phone-keep-your-privacy/";
+    private static final String[] LANGUAGES = {"auto", "de", "en", "fr"};
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -26,6 +26,13 @@ public final class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         setContentView(buildPage());
+    }
+
+    private String languageName(String code) {
+        if ("de".equals(code)) return "Deutsch";
+        if ("en".equals(code)) return "English";
+        if ("fr".equals(code)) return "Français";
+        return getString(R.string.lang_auto);
     }
 
     private ScrollView buildPage() {
@@ -55,10 +62,12 @@ public final class MainActivity extends Activity {
         settings.addView(Ui.row(this, getString(R.string.service_label), getString(apple ? R.string.svc_apple : R.string.svc_google), v -> chooseService()));
         if (!apple) {
             settings.addView(Ui.divider(this));
-            settings.addView(Ui.row(this, getString(R.string.account_label), getString(R.string.account_value, Settings.googleAccount(this) + 1), v -> chooseAccount()));
+            settings.addView(Ui.row(this, getString(R.string.account_label), Settings.accountLabel(this), v -> startActivity(new Intent(this, AccountPickerActivity.class))));
         }
         settings.addView(Ui.divider(this));
         settings.addView(Ui.row(this, getString(R.string.browser_label), Browsers.name(this, Settings.browser(this)), v -> chooseBrowser()));
+        settings.addView(Ui.divider(this));
+        settings.addView(Ui.row(this, getString(R.string.language_label), languageName(Settings.language(this)), v -> chooseLanguage()));
         settings.addView(Ui.divider(this));
         settings.addView(Ui.switchRow(this, getString(R.string.auto_open), Settings.autoOpen(this), (view, checked) -> Settings.setAutoOpen(this, checked)));
         settings.addView(Ui.divider(this));
@@ -90,14 +99,14 @@ public final class MainActivity extends Activity {
             .show();
     }
 
-    private void chooseAccount() {
-        String[] labels = new String[Settings.ACCOUNT_COUNT];
-        for (int i = 0; i < labels.length; i++) labels[i] = getString(R.string.account_value, i + 1);
+    private void chooseLanguage() {
+        String[] labels = new String[LANGUAGES.length];
+        for (int i = 0; i < labels.length; i++) labels[i] = languageName(LANGUAGES[i]);
         new AlertDialog.Builder(this)
-            .setTitle(R.string.account_label)
+            .setTitle(R.string.language_label)
             .setItems(labels, (dialog, index) -> {
-                Settings.setGoogleAccount(this, index);
-                setContentView(buildPage());
+                Settings.setLanguage(this, LANGUAGES[index]);
+                recreate();
             })
             .show();
     }
