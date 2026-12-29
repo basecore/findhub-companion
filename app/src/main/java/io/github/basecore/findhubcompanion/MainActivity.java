@@ -1,6 +1,5 @@
 package io.github.basecore.findhubcompanion;
 
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -90,25 +89,19 @@ public final class MainActivity extends BaseActivity {
 
     private void chooseService() {
         String[] labels = {getString(R.string.svc_google), getString(R.string.svc_apple)};
-        new AlertDialog.Builder(this)
-            .setTitle(R.string.service_label)
-            .setItems(labels, (dialog, index) -> {
-                Settings.setService(this, index == 0 ? Settings.GOOGLE : Settings.APPLE);
-                setContentView(buildPage());
-            })
-            .show();
+        Ui.sheet(this, getString(R.string.service_label), labels, null, index -> {
+            Settings.setService(this, index == 0 ? Settings.GOOGLE : Settings.APPLE);
+            setContentView(buildPage());
+        }, null);
     }
 
     private void chooseLanguage() {
         String[] labels = new String[LANGUAGES.length];
         for (int i = 0; i < labels.length; i++) labels[i] = languageName(LANGUAGES[i]);
-        new AlertDialog.Builder(this)
-            .setTitle(R.string.language_label)
-            .setItems(labels, (dialog, index) -> {
-                Settings.setLanguage(this, LANGUAGES[index]);
-                recreate();
-            })
-            .show();
+        Ui.sheet(this, getString(R.string.language_label), labels, null, index -> {
+            Settings.setLanguage(this, LANGUAGES[index]);
+            recreate();
+        }, null);
     }
 
     private void chooseBrowser() {
@@ -121,12 +114,9 @@ public final class MainActivity extends BaseActivity {
             packages.add(entry.getKey());
             labels.add(entry.getValue());
         }
-        new AlertDialog.Builder(this)
-            .setTitle(R.string.browser_dialog)
-            .setItems(labels.toArray(new String[0]), (dialog, index) -> {
-                Settings.setBrowser(this, packages.get(index));
-                setContentView(buildPage());
-            })
-            .show();
+        Ui.sheet(this, getString(R.string.browser_dialog), labels.toArray(new String[0]), null, index -> {
+            Settings.setBrowser(this, packages.get(index));
+            setContentView(buildPage());
+        }, null);
     }
 }

@@ -1,14 +1,22 @@
 package io.github.basecore.findhubcompanion;
 
+import android.app.Activity;
+import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.text.InputType;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.CompoundButton;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Switch;
@@ -23,6 +31,14 @@ final class Ui {
     static final int TEXT_SOFT = 0xFF444746;
     static final int DIVIDER = 0xFFE3E8EF;
     static final int NAVY = 0xFF16243A;
+
+    interface Pick {
+        void on(int index);
+    }
+
+    interface Text {
+        void on(String value);
+    }
 
     private Ui() {}
 
@@ -162,5 +178,89 @@ final class Ui {
         params.topMargin = dp(c, 16);
         button.setLayoutParams(params);
         return button;
+    }
+
+    private static Dialog frame(Activity a, LinearLayout content) {
+        Dialog dialog = new Dialog(a, android.R.style.Theme_DeviceDefault_Light_Dialog_NoActionBar);
+        FrameLayout holder = new FrameLayout(a);
+        int margin = dp(a, 12);
+        holder.setPadding(margin, margin, margin, margin);
+        holder.addView(content, new FrameLayout.LayoutParams(-1, -2));
+        dialog.setContentView(holder);
+        dialog.setCanceledOnTouchOutside(true);
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawable(new ColorDrawable(0));
+            window.setGravity(Gravity.BOTTOM);
+            window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        }
+        return dialog;
+    }
+
+    private static LinearLayout sheetContent(Activity a, CharSequence title) {
+        LinearLayout content = new LinearLayout(a);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(dp(a, 12), dp(a, 20), dp(a, 12), dp(a, 12));
+        content.setBackground(round(a, CARD, 28));
+        TextView heading = text(a, title, 20, TEXT, true);
+        heading.setPadding(dp(a, 8), 0, dp(a, 8), dp(a, 8));
+        content.addView(heading);
+        return content;
+    }
+
+    static Dialog sheet(Activity a, CharSequence title, String[] labels, int[] icons, Pick pick, Runnable cancel) {
+        LinearLayout content = sheetContent(a, title);
+        Dialog dialog = frame(a, content);
+        for (int i = 0; i < labels.length; i++) {
+            final int index = i;
+            LinearLayout row = new LinearLayout(a);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(dp(a, 8), dp(a, 12), dp(a, 8), dp(a, 12));
+            if (icons != null) row.addView(icon(a, icons[i], PRIMARY_SOFT, 44, 10));
+            TextView label = text(a, labels[i], 16, TEXT, false);
+            label.setPadding(icons != null ? dp(a, 16) : 0, 0, 0, 0);
+            row.addView(label, new LinearLayout.LayoutParams(0, -2, 1f));
+            ripple(row);
+            row.setOnClickListener(view -> {
+                dialog.dismiss();
+                pick.on(index);
+            });
+            content.addView(row);
+        }
+        if (cancel != null) dialog.setOnCancelListener(d -> cancel.run());
+        dialog.show();
+        return dialog;
+    }
+
+    static Dialog sheetInput(Activity a, CharSequence title, CharSequence hint, String initial, Text done, Runnable back, Runnable cancel) {
+        LinearLayout content = sheetContent(a, title);
+        Dialog dialog = frame(a, content);
+        EditText input = new EditText(a);
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        input.setSingleLine(true);
+        input.setHint(hint);
+        input.setText(initial);
+        input.setTextSize(16);
+        input.setTextColor(TEXT);
+        input.setBackground(round(a, BACKGROUND, 16));
+        input.setPadding(dp(a, 16), dp(a, 14), dp(a, 16), dp(a, 14));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+        params.topMargin = dp(a, 4);
+        content.addView(input, params);
+        content.addView(button(a, a.getString(android.R.string.ok), true, view -> {
+            dialog.dismiss();
+            done.on(input.getText().toString().trim());
+        }));
+        content.addView(button(a, a.getString(R.string.back), false, view -> {
+            dialog.dismiss();
+            back.run();
+        }));
+        if (cancel != null) dialog.setOnCancelListener(d -> cancel.run());
+        Window window = dialog.getWindow();
+        if (window != null) window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        dialog.show();
+        input.requestFocus();
+        input.setSelection(input.getText().length());
+        return dialog;
     }
 }
